@@ -1,0 +1,16 @@
+.schedule-actions { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+.schedule-list { margin: 0 0 0.75rem; padding: 0; list-style: none; }
+.schedule-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.375rem 0; border-bottom: 1px solid #e3e8ed; }
+.schedule-history-heading { font-size: 1rem; margin: 0.75rem 0 0.25rem; }
+.schedule-status { font-size: 0.875rem; color: #5b6b7b; }
+.schedule-failed .schedule-status { color: #b3261e; }
+.schedule-applied .schedule-status { color: #2e7d32; }
+.schedule-field { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.75rem; font-weight: 600; }
+.schedule-field input[type='checkbox'] { margin-right: 0.375rem; }
+.schedule-field:has(input[type='checkbox']) { flex-direction: row; align-items: center; font-weight: normal; }
+.schedule-grid { display: grid; grid-template-columns: repeat(2, minmax(10rem, 1fr)); gap: 0 1rem; }
+.schedule-modes { display: flex; flex-direction: column; gap: 0.375rem; border: 1px solid #c8d1da; border-radius: 6px; padding: 0.5rem 0.75rem; margin: 0 0 0.75rem; }
+.schedule-modes legend { font-weight: 600; padding: 0 0.25rem; }
+.schedule-preview { margin: 0 0 0.75rem; padding-left: 1.25rem; font-size: 0.875rem; }
+.next-change-badge { display: inline-block; margin-left: 0.5rem; padding: 0.0625rem 0.5rem; border-radius: 999px; background: #eef0f3; color: #33414e; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.next-change-badge::before { content: '\23F0'; margin-right: 0.25rem; }

@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import type { components } from '../api/schema';
 import { Switch } from '../components/Switch';
 import { formatLastUsed } from '../usage/formatLastUsed';
+import { NextChangeBadge } from '../schedule/NextChangeBadge';
 import { UsageBadge } from '../usage/UsageBadge';
 
 /** What the table shows and does. */
@@ -17,10 +18,12 @@ interface FlagTableProps {
   onToggle: (flagKey: string, on: boolean) => void;
   /** Each flag's usage by key, once loaded. */
   usage?: ReadonlyMap<string, components['schemas']['FlagUsageSummaryResponse']>;
+  /** Each flag's next scheduled change time (UTC ISO) by key. */
+  nextChanges?: ReadonlyMap<string, string>;
 }
 
 /** The flag list's table: key (a link), name, kind, browser availability, last read (with a usage badge) and the On switch. */
-export function FlagTable({ flags, basePath, savingKey, onToggle, usage }: FlagTableProps): ReactNode {
+export function FlagTable({ flags, basePath, savingKey, onToggle, usage, nextChanges }: FlagTableProps): ReactNode {
   return (
     <table className="data-table" aria-label="Flags">
       <thead>
@@ -29,7 +32,10 @@ export function FlagTable({ flags, basePath, savingKey, onToggle, usage }: FlagT
       <tbody>
         {flags.map((flag) => (
           <tr key={flag.key}>
-            <td><Link to={`${basePath}/${flag.key}`}>{flag.key}</Link></td>
+            <td>
+              <Link to={`${basePath}/${flag.key}`}>{flag.key}</Link>
+              {nextChanges?.has(flag.key) === true && <NextChangeBadge runAt={nextChanges.get(flag.key) ?? ''} />}
+            </td>
             <td>{flag.name}</td>
             <td>{flag.kind}</td>
             <td>{flag.clientSideAvailable ? 'Served' : 'Not served'}</td>

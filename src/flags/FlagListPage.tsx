@@ -8,6 +8,7 @@ import { FlagTable } from './FlagTable';
 import { useEnvironmentParams } from './useEnvironmentParams';
 import { FlagPageSize, useFlagList } from './useFlagList';
 import { useToggleFlag } from './useToggleFlag';
+import { useEnvironmentSchedule } from '../schedule/useEnvironmentSchedule';
 import { useEnvironmentUsage } from '../usage/useEnvironmentUsage';
 import './FlagListPage.css';
 
@@ -20,6 +21,12 @@ export function FlagListPage(): ReactNode {
   const list = useFlagList(project, env, search, page);
   const toggle = useToggleFlag(project, env);
   const usage = useEnvironmentUsage(project, env);
+  const schedule = useEnvironmentSchedule(project, env);
+  const nextChanges = useMemo(() => {
+    const next = new Map<string, string>();
+    schedule.data?.changes.forEach((change) => { if (!next.has(change.flagKey)) { next.set(change.flagKey, change.runAt); } });
+    return next;
+  }, [schedule.data]);
   const usageByKey = useMemo(() => new Map(usage.data?.flags.map((flag) => [flag.key, flag]) ?? []), [usage.data]);
   const [creating, setCreating] = useState(false);
 
@@ -47,6 +54,7 @@ export function FlagListPage(): ReactNode {
               savingKey={toggle.isPending ? toggle.variables.flagKey : null}
               onToggle={(flagKey, on) => { toggle.mutate({ flagKey, on }); }}
               usage={usageByKey}
+              nextChanges={nextChanges}
             />
             {list.data.items.length === 0 && <p className="page-status">No flags match.</p>}
             <Pager page={page} pageSize={FlagPageSize} totalCount={list.data.totalCount} onPage={setPage} />

@@ -6,8 +6,11 @@ All notable changes to the Signalbox admin UI are recorded here. The format foll
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-19
+
 ### Added
 
+- Scheduling: each flag page has a Schedule card listing pending changes (with Cancel) and recent history, a Schedule a change dialog (turn on, turn off or serve a variation by default at a local date and time) and a Progressive rollout dialog (steps 10/25/50/100 or your own, start and interval, with a preview). The flag list shows a clock badge with the next change's time. Production asks for its name first. (#0012)
 - Flag usage: the flag list has a Last used column ("2 min ago", "Never") with an amber "Unused 7+ days" or blue "Serving one value" badge, and each flag page has a Usage card with a 7-day bar chart per variation and a sentence on what the status means. Refreshes every 30 s. (#0011)
 
 ## [0.2.0] - 2026-12-19

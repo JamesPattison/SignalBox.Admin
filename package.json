@@ -1,6 +1,6 @@
 {
   "name": "@pattisoft/signalbox-admin",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Admin UI for Signalbox, Pattisoft's self-hosted feature flag service.",
   "private": true,
   "license": "UNLICENSED",
