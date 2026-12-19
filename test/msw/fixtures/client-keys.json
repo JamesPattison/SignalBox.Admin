@@ -9,7 +9,17 @@
         "http://localhost:4200"
       ],
       "createdAt": "2026-12-18T19:20:26.275Z",
-      "createdBy": "system"
+      "createdBy": "system",
+      "kind": "client"
+    },
+    {
+      "id": 3,
+      "name": "Development server key",
+      "keyPrefix": "dev-serv",
+      "allowedOrigins": [],
+      "createdAt": "2026-12-19T17:27:40.950Z",
+      "createdBy": "system",
+      "kind": "server"
     }
   ]
 }

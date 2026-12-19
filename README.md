@@ -1,6 +1,6 @@
 # Signalbox admin UI
 
-The admin UI for **Signalbox**, Pattisoft's self-hosted feature flag service: manage flags, segments and client keys per environment, and read the audit log. It's a React + Vite app that calls the Signalbox API's `/admin/v1` endpoints.
+The admin UI for **Signalbox**, Pattisoft's self-hosted feature flag service: manage flags, segments and keys per environment, and read the audit log. It's a React + Vite app that calls the Signalbox API's `/admin/v1` endpoints.
 
 The API, the product docs and the end-to-end demo instructions are in the `signalbox-api` repository (`../Api`).
 
@@ -29,7 +29,7 @@ Every screen works on one project and environment, chosen in the header (`/:proj
 | Flag | `flags/:key` | This environment's targeting: on/off, the variation served when off, individual targets, prerequisites, rules with conditions, and the default rule as one variation or a percentage rollout. Save sends the version you loaded; if someone saved first you keep your edits and can **Reload latest**. |
 | Definition | `flags/:key/definition` | Name, description and variation values and names, shared by every environment. Kind and the number of variations are fixed. |
 | Segments | `segments`, `segments/:key` | Included and excluded context keys and rules; **New segment**. |
-| Client keys | `client-keys` | Browser keys with their allowed origins. A new key is shown **once**; copy it then. Revoke stops it at once. |
+| Keys | `client-keys` | Browser (client) keys with their allowed origins, and server SDK keys, which have no origins and must stay secret. A new key is shown **once**; copy it then. Revoke stops it at once. |
 | Audit log | `audit` | Every change, newest first, with a before/after diff. |
 
 If the API can't be reached, or its database is down, a banner says so and lists keep what they last showed; saves wait until it's back.

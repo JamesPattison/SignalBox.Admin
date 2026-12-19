@@ -6,11 +6,13 @@
       "environments": [
         {
           "key": "dev",
-          "name": "Development"
+          "name": "Development",
+          "requiresConfirmation": false
         },
         {
           "key": "prod",
-          "name": "Production"
+          "name": "Production",
+          "requiresConfirmation": true
         }
       ]
     }

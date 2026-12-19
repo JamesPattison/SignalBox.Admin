@@ -7,7 +7,7 @@ import './Shell.css';
 const Sections = [
   { path: 'flags', label: 'Flags' },
   { path: 'segments', label: 'Segments' },
-  { path: 'client-keys', label: 'Client keys' },
+  { path: 'client-keys', label: 'Keys' },
   { path: 'audit', label: 'Audit log' },
 ] as const;
 

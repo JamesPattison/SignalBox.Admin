@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Dialog } from '../components/Dialog';
+import type { KeyKind } from './KeyKindPicker';
 
 /**
  * Shows a newly created key once: read-only, with Copy and a warning. Closing without copying asks first, because the
  * key can't be shown again. The key lives only in the parent's state and is dropped when this closes.
  */
-export function NewKeyReveal({ clientKey, onClose }: { clientKey: string; onClose: () => void }): ReactNode {
+export function NewKeyReveal({ clientKey, kind = 'client', onClose }: { clientKey: string; kind?: KeyKind; onClose: () => void }): ReactNode {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
   const copy = async (): Promise<void> => {
@@ -23,9 +24,11 @@ export function NewKeyReveal({ clientKey, onClose }: { clientKey: string; onClos
     }
   };
   return (
-    <Dialog title="Your new client key" onClose={close}>
+    <Dialog title="Your new key" onClose={close}>
       <p className="key-warning">This is the only time the key is shown.</p>
-      <p className="page-status">Put it in the browser app&apos;s configuration. It is public in the browser, but it only works from the allowed origins.</p>
+      <p className="page-status">{kind === 'server'
+        ? 'Put it in the service\'s secret configuration (user secrets, an environment variable or a vault), never in source control or a browser app.'
+        : 'Put it in the browser app\'s configuration. It is public in the browser, but it only works from the allowed origins.'}</p>
       <div className="key-reveal">
         <input type="text" readOnly aria-label="Client key" value={clientKey} onFocus={(event) => { event.target.select(); }} autoComplete="off" spellCheck={false} />
         <button type="button" onClick={() => { void copy(); }}>{copied ? 'Copied' : 'Copy'}</button>

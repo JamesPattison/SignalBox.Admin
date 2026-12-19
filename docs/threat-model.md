@@ -10,6 +10,7 @@ Reviewed at the end of every stage, and in any change that adds a request, a sto
 | --- | --- | --- |
 | The admin API | `http://localhost:5080/admin/v1` | High in a real deployment: it changes what every customer sees. Locally it has no authentication. |
 | A newly created client key | The reveal dialog's React state, until it closes | Shown once; the API stores only a hash. Public once it's in a browser app, but it shouldn't leak before the admin puts it there. |
+| A newly created server key | The reveal dialog's React state, until it closes | Shown once, through the same path as a client key. It is a secret: it downloads every flag and rule, so the dialog warns never to put it in a browser app. |
 | Audit data | Fetched per page, kept in the query cache while the tab is open | Who changed what. Low locally (fake data), sensitive in a real deployment. |
 
 ## Trust boundary

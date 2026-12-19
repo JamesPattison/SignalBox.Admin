@@ -6,6 +6,10 @@ All notable changes to the Signalbox admin UI are recorded here. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- Server SDK keys: the Client keys page is now Keys, with a Kind column (Browser or Server). The New key dialog offers Browser (client) key or Server SDK key; a server key has no origins and comes with a warning to keep it secret and out of browser apps. (#0009)
+
 ## [0.1.0] - 2026-12-19
 
 ### Fixed
