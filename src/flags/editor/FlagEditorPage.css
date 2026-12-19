@@ -1,0 +1,26 @@
+.back-link { display: inline-block; margin-bottom: 0.75rem; color: #1d6fb8; }
+.flag-key { font-size: 1rem; color: #5b6b7b; margin-left: 0.5rem; }
+.editor-section { margin: 1.5rem 0; }
+.editor-section h2 { font-size: 1.125rem; margin: 0 0 0.5rem; }
+.editor-status { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.editor-field { display: inline-flex; align-items: center; gap: 0.5rem; }
+.editor-field > span:first-child:not(:only-child) { font-weight: 600; }
+.rule, .serve { border: 1px solid #c8d1da; border-radius: 6px; padding: 0.75rem 1rem; margin: 0 0 1rem; }
+.rule > legend, .serve > legend { font-weight: 600; padding: 0 0.25rem; }
+.rule .serve { margin-top: 0.75rem; }
+.rule-actions { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+.clause, .prerequisite { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; border: none; border-left: 3px solid #e3e8ed; padding: 0.25rem 0 0.25rem 0.75rem; margin: 0 0 0.5rem; }
+.clause .field-messages, .prerequisite .field-messages { flex-basis: 100%; }
+.clause-negate { display: inline-flex; align-items: center; gap: 0.25rem; }
+.serve-modes { display: flex; gap: 1rem; margin-bottom: 0.5rem; }
+.rollout-row { display: inline-flex; align-items: center; gap: 0.5rem; margin-right: 1rem; }
+.rollout-row input { width: 5rem; }
+.rollout-row input[aria-invalid='true'], .chip-input input[aria-invalid='true'] { border-color: #b3261e; outline-color: #b3261e; }
+.rollout-total { margin: 0.5rem 0 0; font-size: 0.875rem; color: #5b6b7b; }
+.rollout-total-invalid { color: #b3261e; }
+.target-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+.target-variation { min-width: 6rem; font-weight: 600; }
+.save-bar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0; background: #fff; border-top: 1px solid #e3e8ed; }
+.save-bar p { margin: 0; color: #5b6b7b; }
+.save-bar .primary { background: #1d6fb8; color: #fff; border: 1px solid #1d6fb8; border-radius: 4px; padding: 0.375rem 1rem; }
+.save-bar .primary:disabled { opacity: 0.5; cursor: not-allowed; }

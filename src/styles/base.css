@@ -10,3 +10,5 @@ input, select, textarea { font: inherit; }
 .data-table th, .data-table td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e3e8ed; }
 .data-table th { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.04em; color: #5b6b7b; }
 .data-table a { color: #1d6fb8; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.field-messages { margin: 0.25rem 0 0; padding: 0; list-style: none; color: #b3261e; font-size: 0.875rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
