@@ -2,7 +2,7 @@
 
 Type: Story
 Points: 3
-Status: To Do
+Status: Done
 
 ## What changes and why
 
@@ -21,4 +21,13 @@ None in this repository (the API audits `ClientKeyCreated` and `ClientKeyRevoked
 
 ## Self-review
 
-(Copied from `.github/pull_request_template.md` when the Story finishes.)
+- [x] Typecheck and lint pass with zero warnings (`npm run typecheck`, `npm run lint`)
+- [x] All tests pass (`npm test`): 116 passed (101 before; 15 new: 9 parseOrigins, 6 client-key screen tests)
+- [x] New behaviour has tests: every acceptance criterion above has at least one
+- [x] No secrets or real data; a created client key is never stored, logged or put in the URL
+- [x] `npm audit --omit=dev` reports no vulnerabilities
+- [x] New packages are permissive (MIT, BSD, Apache-2.0) and recorded in `THIRD_PARTY_NOTICES`: none added
+- [x] AGENTS.md conventions followed
+- [x] `CHANGELOG.md` updated
+
+Notes: creating a key is deliberately not a TanStack mutation, because a mutation keeps its result in the mutation cache; the plaintext lives only in the reveal dialog's state and is dropped when it closes. The test checks the page, both caches and the URL. Origins are checked against the API's rule (http or https, no path other than /, no query, fragment or user info) before the call. Revoke asks for confirmation, then refetches the list.
