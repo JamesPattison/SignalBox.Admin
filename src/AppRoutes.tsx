@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Route, Routes } from 'react-router';
+import { AuditLogPage } from './audit/AuditLogPage';
 import { ClientKeyListPage } from './clientKeys/ClientKeyListPage';
 import { PlaceholderPage } from './components/PlaceholderPage';
 import { DefinitionPage } from './flags/definition/DefinitionPage';
@@ -23,7 +24,7 @@ export function AppRoutes(): ReactNode {
         <Route path="segments" element={<SegmentListPage />} />
         <Route path="segments/:segmentKey" element={<SegmentEditorPage />} />
         <Route path="client-keys" element={<ClientKeyListPage />} />
-        <Route path="audit" element={<PlaceholderPage title="Audit log" />} />
+        <Route path="audit" element={<AuditLogPage />} />
       </Route>
       <Route path="*" element={<PlaceholderPage title="Not found" />} />
     </Routes>

@@ -8,6 +8,7 @@ All notable changes to the Signalbox admin UI are recorded here. The format foll
 
 ### Added
 
+- Audit log: newest first, 25 per page, with local time (UTC in the tooltip), actor, event, entity and description, and an expandable before/after diff with unchanged lines folded. (#0007)
 - Client keys: a list with name, prefix, origins, created time and status; a New client key dialog that checks origins before calling the API and shows the created key once with Copy and a warning (closing without copying asks first); Revoke with confirmation. The plaintext key is never cached, stored or put in the URL. (#0006)
 - Segments: a list with key, name and counts, a New segment dialog, and a segment page for name, included and excluded keys and rules (segmentMatch not offered). Saves carry the segment's version; a conflict offers Reload latest. (#0005)
 - New flag dialog (key, name, description, kind, variations, default variation, browser availability) and a definition page for name, description and variation values and names. Definition saves carry the definition's version; a conflict offers Reload latest. (#0004)
