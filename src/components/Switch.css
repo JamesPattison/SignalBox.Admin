@@ -1,0 +1,7 @@
+.switch { display: inline-flex; align-items: center; gap: 0.5rem; border: none; background: none; padding: 0.25rem; }
+.switch-track { width: 2.25rem; height: 1.25rem; border-radius: 999px; background: #a3afbb; position: relative; transition: background 0.15s; }
+.switch-thumb { position: absolute; top: 0.125rem; left: 0.125rem; width: 1rem; height: 1rem; border-radius: 50%; background: #fff; transition: left 0.15s; }
+.switch-on .switch-track { background: #1e8449; }
+.switch-on .switch-thumb { left: 1.125rem; }
+.switch-text { font-size: 0.875rem; min-width: 1.75rem; text-align: left; }
+.switch:disabled { opacity: 0.6; cursor: progress; }

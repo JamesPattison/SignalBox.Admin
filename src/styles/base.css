@@ -6,3 +6,7 @@ button { font: inherit; cursor: pointer; }
 input, select, textarea { font: inherit; }
 :focus-visible { outline: 3px solid #1d6fb8; outline-offset: 2px; }
 .page-status { color: #5b6b7b; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th, .data-table td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e3e8ed; }
+.data-table th { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.04em; color: #5b6b7b; }
+.data-table a { color: #1d6fb8; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }

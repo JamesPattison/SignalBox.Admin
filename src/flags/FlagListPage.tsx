@@ -1,0 +1,50 @@
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { ApiErrorBanner } from '../components/ApiErrorBanner';
+import { Pager } from '../components/Pager';
+import { useDebouncedValue } from '../components/useDebouncedValue';
+import { FlagTable } from './FlagTable';
+import { useEnvironmentParams } from './useEnvironmentParams';
+import { FlagPageSize, useFlagList } from './useFlagList';
+import { useToggleFlag } from './useToggleFlag';
+import './FlagListPage.css';
+
+/** The environment's flags: search, paging, and an On switch per flag (demo step 2). */
+export function FlagListPage(): ReactNode {
+  const { project, env } = useEnvironmentParams();
+  const [searchText, setSearchText] = useState('');
+  const [page, setPage] = useState(1);
+  const search = useDebouncedValue(searchText.trim(), 300);
+  const list = useFlagList(project, env, search, page);
+  const toggle = useToggleFlag(project, env);
+
+  return (
+    <section>
+      <div className="page-heading">
+        <h1>Flags</h1>
+        <input
+          type="search"
+          aria-label="Search flags"
+          placeholder="Search by key or name"
+          value={searchText}
+          onChange={(event) => { setSearchText(event.target.value); setPage(1); }}
+        />
+      </div>
+      <ApiErrorBanner error={toggle.error ?? list.error} />
+      {list.data === undefined
+        ? <p className="page-status">{list.isError ? '' : 'Loading flags…'}</p>
+        : (
+          <>
+            <FlagTable
+              flags={list.data.items}
+              basePath={`/${project}/${env}/flags`}
+              savingKey={toggle.isPending ? toggle.variables.flagKey : null}
+              onToggle={(flagKey, on) => { toggle.mutate({ flagKey, on }); }}
+            />
+            {list.data.items.length === 0 && <p className="page-status">No flags match.</p>}
+            <Pager page={page} pageSize={FlagPageSize} totalCount={list.data.totalCount} onPage={setPage} />
+          </>
+        )}
+    </section>
+  );
+}

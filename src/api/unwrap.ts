@@ -1,3 +1,6 @@
+import { ApiRequestError } from './ApiRequestError';
+import { problemFrom } from './problemFrom';
+
 /** The shape of an openapi-fetch result. */
 interface FetchResult<T> {
   data?: T;
@@ -5,11 +8,11 @@ interface FetchResult<T> {
   response: Response;
 }
 
-/** The data of a successful call; throws on an error response. */
+/** The data of a successful call; throws an `ApiRequestError` for an error response. */
 export function unwrap<T>(result: FetchResult<T>): T {
-  if (result.error !== undefined || result.data === undefined) {
-    throw new Error(`The API answered ${String(result.response.status)}.`);
+  if (!result.response.ok || result.error !== undefined) {
+    throw new ApiRequestError(problemFrom(result.error, result.response.status));
   }
 
-  return result.data;
+  return result.data as T;
 }

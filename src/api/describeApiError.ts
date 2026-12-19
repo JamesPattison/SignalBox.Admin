@@ -1,0 +1,16 @@
+import type { ApiError } from './ApiError';
+
+/** The message shown for an API error. */
+export function describeApiError(error: ApiError, apiUrl: string): string {
+  if (error.kind === 'network') {
+    return `Can't reach the Signalbox API at ${apiUrl}. Is it running?`;
+  }
+
+  switch (error.status) {
+    case 503: return "The database is unavailable. Flags are still being served; changes can't be saved right now.";
+    case 409: return 'Someone else changed this since you opened it. Reload to see the latest version.';
+    case 404: return error.title;
+    case 400: return 'Some values need fixing.';
+    default: return `Something went wrong (${String(error.status)}).`;
+  }
+}
