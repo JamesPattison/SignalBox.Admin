@@ -1,0 +1,24 @@
+import type { ReactNode } from 'react';
+import { Route, Routes } from 'react-router';
+import { PlaceholderPage } from './components/PlaceholderPage';
+import { RootRedirect } from './layout/RootRedirect';
+import { Shell } from './layout/Shell';
+
+/** Every route of the admin UI. */
+export function AppRoutes(): ReactNode {
+  return (
+    <Routes>
+      <Route index element={<RootRedirect />} />
+      <Route path=":project/:env" element={<Shell />}>
+        <Route index element={<PlaceholderPage title="Flags" />} />
+        <Route path="flags" element={<PlaceholderPage title="Flags" />} />
+        <Route path="flags/:flagKey" element={<PlaceholderPage title="Flag" />} />
+        <Route path="segments" element={<PlaceholderPage title="Segments" />} />
+        <Route path="segments/:segmentKey" element={<PlaceholderPage title="Segment" />} />
+        <Route path="client-keys" element={<PlaceholderPage title="Client keys" />} />
+        <Route path="audit" element={<PlaceholderPage title="Audit log" />} />
+      </Route>
+      <Route path="*" element={<PlaceholderPage title="Not found" />} />
+    </Routes>
+  );
+}

@@ -1,0 +1,13 @@
+{
+  "key": "beta-testers",
+  "name": "Beta testers",
+  "environmentKey": "dev",
+  "definition": {
+    "included": [
+      "user-chen"
+    ],
+    "excluded": [],
+    "rules": []
+  },
+  "version": 1
+}

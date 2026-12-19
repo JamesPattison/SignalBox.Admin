@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "key": "banner-text",
+      "name": "Banner text",
+      "kind": "String",
+      "on": true,
+      "clientSideAvailable": true,
+      "version": 1,
+      "flagVersion": 1
+    },
+    {
+      "key": "beta-dashboard",
+      "name": "Beta dashboard",
+      "kind": "Boolean",
+      "on": true,
+      "clientSideAvailable": true,
+      "version": 1,
+      "flagVersion": 1
+    },
+    {
+      "key": "new-checkout",
+      "name": "New checkout",
+      "kind": "Boolean",
+      "on": true,
+      "clientSideAvailable": true,
+      "version": 7,
+      "flagVersion": 1
+    }
+  ],
+  "totalCount": 3,
+  "page": 1,
+  "pageSize": 50
+}

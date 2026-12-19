@@ -1,0 +1,41 @@
+{
+  "key": "new-checkout",
+  "name": "New checkout",
+  "description": "Rolls out the redesigned checkout.",
+  "kind": "Boolean",
+  "variations": [
+    {
+      "value": true,
+      "name": "on"
+    },
+    {
+      "value": false,
+      "name": "off"
+    }
+  ],
+  "environmentKey": "dev",
+  "clientSideAvailable": true,
+  "configuration": {
+    "on": true,
+    "offVariation": 1,
+    "prerequisites": [],
+    "targets": [],
+    "rules": [],
+    "fallthrough": {
+      "rollout": {
+        "variations": [
+          {
+            "variation": 0,
+            "weight": 2500
+          },
+          {
+            "variation": 1,
+            "weight": 7500
+          }
+        ]
+      }
+    }
+  },
+  "version": 7,
+  "flagVersion": 1
+}

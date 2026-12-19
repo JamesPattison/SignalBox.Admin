@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "Development browser key",
+      "keyPrefix": "dev-clie",
+      "allowedOrigins": [
+        "http://localhost:5174",
+        "http://localhost:4200"
+      ],
+      "createdAt": "2026-12-18T19:20:26.275Z",
+      "createdBy": "system"
+    }
+  ]
+}

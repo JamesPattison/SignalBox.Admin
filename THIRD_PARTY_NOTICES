@@ -1,0 +1,56 @@
+Signalbox admin UI — third-party notices
+========================================
+
+The Signalbox admin UI is proprietary software (see LICENSE). Its built app
+bundles the packages listed first below, each under the MIT licence. Packages
+used only to build and test are marked [dev]; they are not shipped.
+
+Development tools pull in further packages transitively. Every one is under
+MIT, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BlueOak-1.0.0 or
+(MIT OR CC0-1.0), except argparse (Python-2.0, a permissive licence),
+lightningcss (MPL-2.0) and caniuse-lite (CC-BY-4.0, browser support data);
+all three are build-time only and never shipped.
+
+--------------------------------------------------------------------------------
+Shipped in the app bundle (MIT)
+
+react, react-dom, scheduler
+  Copyright: Copyright (c) Meta Platforms, Inc. and affiliates.
+  Project:   https://github.com/facebook/react
+
+react-router
+  Copyright: Copyright (c) React Training LLC 2015-2019; Remix Software Inc. 2020-2021; Shopify Inc. 2022-2023
+  Project:   https://github.com/remix-run/react-router
+
+cookie (dependency of react-router)
+  Copyright: Copyright (c) 2012-2014 Roman Shtylman; Copyright (c) 2015 Douglas Christopher Wilson
+  Project:   https://github.com/jshttp/cookie
+
+set-cookie-parser (dependency of react-router)
+  Copyright: Copyright (c) 2015 Nathan Friedly
+  Project:   https://github.com/nfriedly/set-cookie-parser
+
+@tanstack/react-query, @tanstack/query-core
+  Copyright: Copyright (c) 2021-present Tanner Linsley
+  Project:   https://github.com/TanStack/query
+
+openapi-fetch, openapi-typescript-helpers
+  Copyright: Copyright (c) 2023 Drew Powers
+  Project:   https://github.com/openapi-ts/openapi-typescript
+
+--------------------------------------------------------------------------------
+Build and test only [dev]
+
+@eslint/js, eslint (MIT) — Copyright OpenJS Foundation and other contributors — https://github.com/eslint/eslint
+eslint-plugin-react (MIT) — Copyright (c) 2014 Yannick Croissant — https://github.com/jsx-eslint/eslint-plugin-react
+eslint-plugin-react-hooks (MIT) — Copyright (c) Meta Platforms, Inc. and affiliates — https://github.com/facebook/react
+globals (MIT) — Copyright (c) Sindre Sorhus — https://github.com/sindresorhus/globals
+happy-dom (MIT) — Copyright (c) 2019 David Ortner (capricorn86) — https://github.com/capricorn86/happy-dom
+msw (MIT) — Copyright (c) 2018–present Artem Zakharchenko — https://github.com/mswjs/msw
+openapi-typescript (MIT) — Copyright (c) 2020 Drew Powers — https://github.com/openapi-ts/openapi-typescript
+@testing-library/react, @testing-library/user-event, @testing-library/jest-dom (MIT) — Copyright (c) Kent C. Dodds and contributors — https://github.com/testing-library
+@types/react, @types/react-dom (MIT) — Copyright (c) Microsoft Corporation — https://github.com/DefinitelyTyped/DefinitelyTyped
+typescript (Apache-2.0) — Copyright (c) Microsoft Corporation — https://github.com/microsoft/TypeScript
+typescript-eslint (MIT) — Copyright (c) 2019 typescript-eslint and other contributors — https://github.com/typescript-eslint/typescript-eslint
+vite, @vitejs/plugin-react (MIT) — Copyright (c) 2019-present VoidZero Inc. and Vite contributors — https://github.com/vitejs/vite
+vitest (MIT) — Copyright (c) 2021-Present VoidZero Inc. and Vitest contributors — https://github.com/vitest-dev/vitest

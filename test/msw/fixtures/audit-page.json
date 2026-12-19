@@ -1,0 +1,199 @@
+{
+  "items": [
+    {
+      "id": 10004,
+      "event": "FlagConfigUpdated",
+      "entityKey": "new-checkout",
+      "actor": "dev@signalbox.local",
+      "description": "Updated flag New checkout in Development",
+      "before": {
+        "clientSideAvailable": true,
+        "configuration": {
+          "on": false,
+          "offVariation": 1,
+          "prerequisites": [],
+          "targets": [],
+          "rules": [],
+          "fallthrough": {
+            "variation": null,
+            "rollout": {
+              "variations": [
+                {
+                  "variation": 0,
+                  "weight": 2500
+                },
+                {
+                  "variation": 1,
+                  "weight": 7500
+                }
+              ],
+              "bucketBy": null,
+              "seed": null
+            }
+          },
+          "salt": null
+        }
+      },
+      "after": {
+        "clientSideAvailable": true,
+        "configuration": {
+          "on": true,
+          "offVariation": 1,
+          "prerequisites": [],
+          "targets": [],
+          "rules": [],
+          "fallthrough": {
+            "variation": null,
+            "rollout": {
+              "variations": [
+                {
+                  "variation": 0,
+                  "weight": 2500
+                },
+                {
+                  "variation": 1,
+                  "weight": 7500
+                }
+              ],
+              "bucketBy": null,
+              "seed": null
+            }
+          },
+          "salt": null
+        }
+      },
+      "occurredAt": "2026-12-19T07:08:48.713Z"
+    },
+    {
+      "id": 10003,
+      "event": "FlagConfigUpdated",
+      "entityKey": "new-checkout",
+      "actor": "dev@signalbox.local",
+      "description": "Updated flag New checkout in Development",
+      "before": {
+        "clientSideAvailable": true,
+        "configuration": {
+          "on": true,
+          "offVariation": 1,
+          "prerequisites": [],
+          "targets": [],
+          "rules": [],
+          "fallthrough": {
+            "variation": null,
+            "rollout": {
+              "variations": [
+                {
+                  "variation": 0,
+                  "weight": 2500
+                },
+                {
+                  "variation": 1,
+                  "weight": 7500
+                }
+              ],
+              "bucketBy": null,
+              "seed": null
+            }
+          },
+          "salt": null
+        }
+      },
+      "after": {
+        "clientSideAvailable": true,
+        "configuration": {
+          "on": false,
+          "offVariation": 1,
+          "prerequisites": [],
+          "targets": [],
+          "rules": [],
+          "fallthrough": {
+            "variation": null,
+            "rollout": {
+              "variations": [
+                {
+                  "variation": 0,
+                  "weight": 2500
+                },
+                {
+                  "variation": 1,
+                  "weight": 7500
+                }
+              ],
+              "bucketBy": null,
+              "seed": null
+            }
+          },
+          "salt": null
+        }
+      },
+      "occurredAt": "2026-12-19T07:08:47.786Z"
+    },
+    {
+      "id": 10002,
+      "event": "FlagConfigUpdated",
+      "entityKey": "new-checkout",
+      "actor": "dev@signalbox.local",
+      "description": "Updated flag New checkout in Development",
+      "before": {
+        "clientSideAvailable": true,
+        "configuration": {
+          "on": false,
+          "offVariation": 1,
+          "prerequisites": [],
+          "targets": [],
+          "rules": [],
+          "fallthrough": {
+            "variation": null,
+            "rollout": {
+              "variations": [
+                {
+                  "variation": 0,
+                  "weight": 2500
+                },
+                {
+                  "variation": 1,
+                  "weight": 7500
+                }
+              ],
+              "bucketBy": null,
+              "seed": null
+            }
+          },
+          "salt": null
+        }
+      },
+      "after": {
+        "clientSideAvailable": true,
+        "configuration": {
+          "on": true,
+          "offVariation": 1,
+          "prerequisites": [],
+          "targets": [],
+          "rules": [],
+          "fallthrough": {
+            "variation": null,
+            "rollout": {
+              "variations": [
+                {
+                  "variation": 0,
+                  "weight": 2500
+                },
+                {
+                  "variation": 1,
+                  "weight": 7500
+                }
+              ],
+              "bucketBy": null,
+              "seed": null
+            }
+          },
+          "salt": null
+        }
+      },
+      "occurredAt": "2026-12-19T00:24:07.318Z"
+    }
+  ],
+  "totalCount": 16,
+  "page": 1,
+  "pageSize": 3
+}

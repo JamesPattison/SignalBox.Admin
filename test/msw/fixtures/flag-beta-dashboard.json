@@ -1,0 +1,47 @@
+{
+  "key": "beta-dashboard",
+  "name": "Beta dashboard",
+  "description": "Shows the new dashboard to beta testers.",
+  "kind": "Boolean",
+  "variations": [
+    {
+      "value": true,
+      "name": "on"
+    },
+    {
+      "value": false,
+      "name": "off"
+    }
+  ],
+  "environmentKey": "dev",
+  "clientSideAvailable": true,
+  "configuration": {
+    "on": true,
+    "offVariation": 1,
+    "prerequisites": [],
+    "targets": [],
+    "rules": [
+      {
+        "id": "beta",
+        "clauses": [
+          {
+            "attribute": "key",
+            "op": "segmentMatch",
+            "values": [
+              "beta-testers"
+            ],
+            "negate": false
+          }
+        ],
+        "serve": {
+          "variation": 0
+        }
+      }
+    ],
+    "fallthrough": {
+      "variation": 1
+    }
+  },
+  "version": 1,
+  "flagVersion": 1
+}

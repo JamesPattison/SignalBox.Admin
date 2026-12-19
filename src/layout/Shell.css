@@ -1,0 +1,10 @@
+.shell { min-height: 100vh; display: flex; flex-direction: column; }
+.shell-header { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1.5rem; background: #13293d; color: #fff; }
+.shell-brand { font-weight: 700; font-size: 1.125rem; letter-spacing: 0.02em; }
+.shell-badge { font-size: 0.75rem; padding: 0.125rem 0.5rem; border: 1px solid #f2c14e; color: #f2c14e; border-radius: 999px; }
+.environment-picker { margin-left: auto; display: flex; gap: 1rem; }
+.environment-picker label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+.shell-nav { display: flex; gap: 0.25rem; padding: 0 1.5rem; border-bottom: 1px solid #d9dee4; background: #f7f9fb; }
+.shell-nav a { padding: 0.75rem 1rem; color: #33475b; text-decoration: none; border-bottom: 3px solid transparent; }
+.shell-nav a.active { border-bottom-color: #1d6fb8; color: #13293d; font-weight: 600; }
+.shell-main { padding: 1.5rem; flex: 1; }

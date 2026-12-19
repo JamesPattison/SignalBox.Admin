@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "key": "demo",
+      "name": "Demo",
+      "environments": [
+        {
+          "key": "dev",
+          "name": "Development"
+        },
+        {
+          "key": "prod",
+          "name": "Production"
+        }
+      ]
+    }
+  ]
+}

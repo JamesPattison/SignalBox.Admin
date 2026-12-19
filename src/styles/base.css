@@ -1,0 +1,8 @@
+:root { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #13293d; background: #fff; line-height: 1.5; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+button { font: inherit; cursor: pointer; }
+input, select, textarea { font: inherit; }
+:focus-visible { outline: 3px solid #1d6fb8; outline-offset: 2px; }
+.page-status { color: #5b6b7b; }

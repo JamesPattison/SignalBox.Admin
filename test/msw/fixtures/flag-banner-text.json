@@ -1,0 +1,30 @@
+{
+  "key": "banner-text",
+  "name": "Banner text",
+  "description": "The welcome banner on the home page.",
+  "kind": "String",
+  "variations": [
+    {
+      "value": "Welcome to Signalbox",
+      "name": "default"
+    },
+    {
+      "value": "Welcome, UK visitors",
+      "name": "uk"
+    }
+  ],
+  "environmentKey": "dev",
+  "clientSideAvailable": true,
+  "configuration": {
+    "on": true,
+    "offVariation": 0,
+    "prerequisites": [],
+    "targets": [],
+    "rules": [],
+    "fallthrough": {
+      "variation": 0
+    }
+  },
+  "version": 1,
+  "flagVersion": 1
+}
