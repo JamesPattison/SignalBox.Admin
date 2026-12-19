@@ -19,6 +19,21 @@ npm run dev            # http://localhost:5173
 
 Locally the API signs every admin call in as `dev@signalbox.local`, so there's no sign-in screen.
 
+## Screens
+
+Every screen works on one project and environment, chosen in the header (`/:project/:env/...`).
+
+| Screen | Path | What it does |
+| --- | --- | --- |
+| Flags | `flags` | Search and page through flags; turn one on or off; **New flag**. |
+| Flag | `flags/:key` | This environment's targeting: on/off, the variation served when off, individual targets, prerequisites, rules with conditions, and the default rule as one variation or a percentage rollout. Save sends the version you loaded; if someone saved first you keep your edits and can **Reload latest**. |
+| Definition | `flags/:key/definition` | Name, description and variation values and names, shared by every environment. Kind and the number of variations are fixed. |
+| Segments | `segments`, `segments/:key` | Included and excluded context keys and rules; **New segment**. |
+| Client keys | `client-keys` | Browser keys with their allowed origins. A new key is shown **once**; copy it then. Revoke stops it at once. |
+| Audit log | `audit` | Every change, newest first, with a before/after diff. |
+
+If the API can't be reached, or its database is down, a banner says so and lists keep what they last showed; saves wait until it's back.
+
 ## Build and test
 
 ```bash
@@ -36,4 +51,4 @@ npm run fetch:openapi && npm run generate:api
 
 Commit both files: the diff shows exactly what changed in the contract.
 
-See [AGENTS.md](AGENTS.md) for conventions and [docs/sdlc.md](docs/sdlc.md) for how changes are made.
+Security notes are in [docs/threat-model.md](docs/threat-model.md). See [AGENTS.md](AGENTS.md) for conventions and [docs/sdlc.md](docs/sdlc.md) for how changes are made.
