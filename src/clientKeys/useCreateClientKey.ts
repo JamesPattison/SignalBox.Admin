@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { components } from '../api/schema';
 import { unwrap } from '../api/unwrap';
 import { useApi } from '../api/useApi';
+import { useConfirmedWrite } from '../confirmation/useConfirmedWrite';
 import { clientKeyQueryKeys } from './clientKeyQueryKeys';
 
 /** The create call's state, and the call itself. */
@@ -19,13 +20,14 @@ export interface CreateClientKey {
  */
 export function useCreateClientKey(project: string, env: string): CreateClientKey {
   const { client } = useApi();
+  const confirmed = useConfirmedWrite(env);
   const queryClient = useQueryClient();
   const [state, setState] = useState<{ pending: boolean; error: unknown }>({ pending: false, error: null });
   const create = async (body: components['schemas']['CreateClientKeyRequest']): Promise<string | null> => {
     setState({ pending: true, error: null });
     try {
       const path = { projectKey: project, environmentKey: env };
-      const created = unwrap(await client.POST('/admin/v1/projects/{projectKey}/environments/{environmentKey}/client-keys', { params: { path }, body }));
+      const created = await confirmed(async (headers) => unwrap(await client.POST('/admin/v1/projects/{projectKey}/environments/{environmentKey}/client-keys', { params: { path }, body, headers })));
       setState({ pending: false, error: null });
       await queryClient.invalidateQueries({ queryKey: clientKeyQueryKeys.list(project, env) });
       return created.key ?? null;

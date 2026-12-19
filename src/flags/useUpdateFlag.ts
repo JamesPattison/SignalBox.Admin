@@ -3,6 +3,7 @@ import type { UseMutationResult } from '@tanstack/react-query';
 import type { components } from '../api/schema';
 import { unwrap } from '../api/unwrap';
 import { useApi } from '../api/useApi';
+import { useConfirmedWrite } from '../confirmation/useConfirmedWrite';
 import { flagQueryKeys } from './flagQueryKeys';
 
 type Schemas = components['schemas'];
@@ -13,12 +14,13 @@ type Schemas = components['schemas'];
  */
 export function useUpdateFlag(project: string, env: string, flagKey: string): UseMutationResult<Schemas['FlagResponse'], Error, Schemas['UpdateFlagRequest']> {
   const { client } = useApi();
+  const confirmed = useConfirmedWrite(env);
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (body: Schemas['UpdateFlagRequest']) => unwrap(await client.PUT(
+    mutationFn: async (body: Schemas['UpdateFlagRequest']) => confirmed(async (headers) => unwrap(await client.PUT(
       '/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags/{flagKey}',
-      { params: { path: { projectKey: project, environmentKey: env, flagKey } }, body },
-    )),
+      { params: { path: { projectKey: project, environmentKey: env, flagKey } }, body, headers },
+    ))),
     onSuccess: async (flag) => {
       queryClient.setQueryData(flagQueryKeys.flag(project, env, flagKey), flag);
       await queryClient.invalidateQueries({ queryKey: ['flags', project], refetchType: 'none' });

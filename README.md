@@ -32,6 +32,8 @@ Every screen works on one project and environment, chosen in the header (`/:proj
 | Keys | `client-keys` | Browser (client) keys with their allowed origins, and server SDK keys, which have no origins and must stay secret. A new key is shown **once**; copy it then. Revoke stops it at once. |
 | Audit log | `audit` | Every change, newest first, with a before/after diff. |
 
+In an environment that requires confirmation (the Demo's **Production**), a red strip says "Production: changes need confirmation", and every change (a switch, a Save, a create, a revoke) first asks you to type the environment's name. Letter case and surrounding spaces don't matter. Cancel or Esc sends nothing and keeps your edits. This guards against mistakes; it is not access control.
+
 If the API can't be reached, or its database is down, a banner says so and lists keep what they last showed; saves wait until it's back.
 
 ## Build and test

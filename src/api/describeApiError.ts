@@ -11,6 +11,7 @@ export function describeApiError(error: ApiError, apiUrl: string): string {
     case 409: return 'Someone else changed this since you opened it. Reload to see the latest version.';
     case 404: return error.title;
     case 400: return 'Some values need fixing.';
+    case 428: return `${error.environmentName ?? 'This environment'} needs confirmation. Try again and type its name.`;
     default: return `Something went wrong (${String(error.status)}).`;
   }
 }

@@ -10,6 +10,7 @@ export function problemFrom(body: unknown, status: number): ApiError {
     title,
     ...(typeof problem['detail'] === 'string' ? { detail: problem['detail'] } : {}),
     ...(isErrorMap(problem['errors']) ? { errors: problem['errors'] } : {}),
+    ...(typeof problem['environmentName'] === 'string' ? { environmentName: problem['environmentName'] } : {}),
   };
 }
 

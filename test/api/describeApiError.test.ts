@@ -12,6 +12,7 @@ describe('describeApiError', () => {
     ['409', { kind: 'problem', status: 409, title: 'Conflict' }, 'Someone else changed this since you opened it. Reload to see the latest version.'],
     ['404', { kind: 'problem', status: 404, title: 'Flag not found' }, 'Flag not found'],
     ['400', { kind: 'problem', status: 400, title: 'Bad Request', errors: { key: ['Required.'] } }, 'Some values need fixing.'],
+    ['428', { kind: 'problem', status: 428, title: 'Confirm the environment', environmentName: 'Production' }, 'Production needs confirmation. Try again and type its name.'],
     ['500', { kind: 'problem', status: 500, title: 'Internal Server Error' }, 'Something went wrong (500).'],
   ])('describeApiError_with%s_shouldReturnExactMessage', (_name, error, message) => {
     // Arrange

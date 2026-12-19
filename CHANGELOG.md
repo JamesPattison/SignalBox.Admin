@@ -6,8 +6,11 @@ All notable changes to the Signalbox admin UI are recorded here. The format foll
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
 ### Added
 
+- Production confirmation: in an environment that requires it, a red "Production: changes need confirmation" strip, and every change (flag switch, configuration and definition Save, flag and segment create and Save, key create and revoke) first asks you to type the environment's name; Save to Production enables only when it matches, ignoring case and surrounding spaces. Cancel or Esc keeps the edits. If the API answers 428 anyway, the same dialog opens. (#0010)
 - Server SDK keys: the Client keys page is now Keys, with a Kind column (Browser or Server). The New key dialog offers Browser (client) key or Server SDK key; a server key has no origins and comes with a warning to keep it secret and out of browser apps. (#0009)
 
 ## [0.1.0] - 2026-12-19
