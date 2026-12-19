@@ -22,5 +22,7 @@
 .target-variation { min-width: 6rem; font-weight: 600; }
 .save-bar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0; background: #fff; border-top: 1px solid #e3e8ed; }
 .save-bar p { margin: 0; color: #5b6b7b; }
-.save-bar .primary { background: #1d6fb8; color: #fff; border: 1px solid #1d6fb8; border-radius: 4px; padding: 0.375rem 1rem; }
-.save-bar .primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.flag-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.definition-facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0 0 1rem; }
+.definition-facts dt { font-weight: 600; }
+.definition-facts dd { margin: 0; }

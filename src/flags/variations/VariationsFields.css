@@ -1,0 +1,4 @@
+.variations { border: 1px solid #c8d1da; border-radius: 6px; padding: 0.75rem 1rem; margin: 0 0 1rem; }
+.variations > legend { font-weight: 600; padding: 0 0.25rem; }
+.variation-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem; }
+.variation-row .text-field { flex: 1 1 12rem; }

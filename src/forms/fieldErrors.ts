@@ -11,10 +11,16 @@ function normalise(path: string): string {
   return path.split('.').map((segment) => segment.charAt(0).toLowerCase() + segment.slice(1)).join('.');
 }
 
-/** Wraps a ProblemDetails `errors` map for the form whose fields live under `prefix`. */
+/** Wraps a ProblemDetails `errors` map for the form whose fields live under `prefix`; `''` for a form at the top level. */
 export function fieldErrors(errors: Record<string, string[]> | undefined, prefix: string): FieldErrors {
   const entries = Object.entries(errors ?? {}).map(([path, messages]) => ({ path: normalise(path), messages }));
-  const below = (path: string): string | null => (path.startsWith(`${prefix}.`) ? path.slice(prefix.length + 1) : null);
+  const below = (path: string): string | null => {
+    if (prefix === '') {
+      return path;
+    }
+
+    return path.startsWith(`${prefix}.`) ? path.slice(prefix.length + 1) : null;
+  };
   return {
     at: (path) => entries.filter((entry) => below(entry.path) === normalise(path)).flatMap((entry) => entry.messages),
     unclaimed: (claimed) => {

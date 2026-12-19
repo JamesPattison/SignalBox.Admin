@@ -12,3 +12,8 @@ input, select, textarea { font: inherit; }
 .data-table a { color: #1d6fb8; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 .field-messages { margin: 0.25rem 0 0; padding: 0; list-style: none; color: #b3261e; font-size: 0.875rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.text-field { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.75rem; }
+.text-field label { font-weight: 600; }
+.text-field input[aria-invalid='true'], .text-field textarea[aria-invalid='true'] { border-color: #b3261e; }
+.primary { background: #1d6fb8; color: #fff; border: 1px solid #1d6fb8; border-radius: 4px; padding: 0.375rem 1rem; }
+.primary:disabled { opacity: 0.5; cursor: not-allowed; }

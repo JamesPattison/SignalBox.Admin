@@ -1,0 +1,4 @@
+.dialog-backdrop { position: fixed; inset: 0; display: flex; align-items: flex-start; justify-content: center; padding: 4rem 1rem; background: rgb(19 41 61 / 40%); overflow-y: auto; z-index: 10; }
+.dialog { width: min(40rem, 100%); background: #fff; border-radius: 8px; padding: 1.5rem; box-shadow: 0 8px 32px rgb(19 41 61 / 25%); }
+.dialog h2 { margin-top: 0; }
+.dialog-actions { display: flex; gap: 0.75rem; margin-top: 1rem; }

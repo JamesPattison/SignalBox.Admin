@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Route, Routes } from 'react-router';
 import { PlaceholderPage } from './components/PlaceholderPage';
+import { DefinitionPage } from './flags/definition/DefinitionPage';
 import { FlagEditorPage } from './flags/editor/FlagEditorPage';
 import { FlagListPage } from './flags/FlagListPage';
 import { RootRedirect } from './layout/RootRedirect';
@@ -15,6 +16,7 @@ export function AppRoutes(): ReactNode {
         <Route index element={<FlagListPage />} />
         <Route path="flags" element={<FlagListPage />} />
         <Route path="flags/:flagKey" element={<FlagEditorPage />} />
+        <Route path="flags/:flagKey/definition" element={<DefinitionPage />} />
         <Route path="segments" element={<PlaceholderPage title="Segments" />} />
         <Route path="segments/:segmentKey" element={<PlaceholderPage title="Segment" />} />
         <Route path="client-keys" element={<PlaceholderPage title="Client keys" />} />

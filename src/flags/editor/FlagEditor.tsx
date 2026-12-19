@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router';
 import type { components } from '../../api/schema';
-import { toApiError } from '../../api/toApiError';
 import { fieldErrors } from '../../forms/fieldErrors';
+import { problemErrors } from '../../forms/problemErrors';
 import { useEnvironmentParams } from '../useEnvironmentParams';
 import { useSaveFlagConfig } from '../useSaveFlagConfig';
 import type { FlagDraft } from './draft';
@@ -34,8 +35,7 @@ export function FlagEditor({ flag, justSaved, onSaved, onReload }: FlagEditorPro
   const save = useSaveFlagConfig(project, env, loaded.key);
   const configuration = toConfiguration(draft, loaded.configuration);
   const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
-  const apiError = save.isError ? toApiError(save.error) : null;
-  const errors = fieldErrors(apiError?.kind === 'problem' && apiError.status === 400 ? apiError.errors : undefined, 'configuration');
+  const errors = fieldErrors(problemErrors(save.error), 'configuration');
   const change = (patch: Partial<FlagDraft>): void => { setDraft({ ...draft, ...patch }); };
   const submit = (): void => {
     if (configuration !== null) {
@@ -49,8 +49,11 @@ export function FlagEditor({ flag, justSaved, onSaved, onReload }: FlagEditorPro
   };
   return (
     <div className="flag-editor">
-      <h1>{loaded.name} <code className="flag-key">{loaded.key}</code></h1>
-      {loaded.description !== '' && <p className="page-status">{loaded.description}</p>}
+      <div className="flag-heading">
+        <h1>{loaded.name} <code className="flag-key">{loaded.key}</code></h1>
+        <Link to={`/${project}/${env}/flags/${loaded.key}/definition`}>Edit definition</Link>
+      </div>
+      {(loaded.description ?? '') !== '' && <p className="page-status">{loaded.description}</p>}
       <SaveErrors error={save.error} unclaimed={errors.unclaimed(claimedPaths(draft))} onReload={reload} />
       <StatusSection flag={loaded} draft={draft} onChange={change} errors={errors} />
       <PrerequisitesEditor flagKey={loaded.key} prerequisites={draft.prerequisites} onChange={(prerequisites) => { change({ prerequisites }); }} errors={errors} />

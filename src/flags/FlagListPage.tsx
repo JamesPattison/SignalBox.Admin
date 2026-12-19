@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { ApiErrorBanner } from '../components/ApiErrorBanner';
 import { Pager } from '../components/Pager';
 import { useDebouncedValue } from '../components/useDebouncedValue';
+import { CreateFlagDialog } from './create/CreateFlagDialog';
 import { FlagTable } from './FlagTable';
 import { useEnvironmentParams } from './useEnvironmentParams';
 import { FlagPageSize, useFlagList } from './useFlagList';
@@ -17,6 +18,7 @@ export function FlagListPage(): ReactNode {
   const search = useDebouncedValue(searchText.trim(), 300);
   const list = useFlagList(project, env, search, page);
   const toggle = useToggleFlag(project, env);
+  const [creating, setCreating] = useState(false);
 
   return (
     <section>
@@ -29,6 +31,7 @@ export function FlagListPage(): ReactNode {
           value={searchText}
           onChange={(event) => { setSearchText(event.target.value); setPage(1); }}
         />
+        <button type="button" className="primary" onClick={() => { setCreating(true); }}>New flag</button>
       </div>
       <ApiErrorBanner error={toggle.error ?? list.error} />
       {list.data === undefined
@@ -45,6 +48,7 @@ export function FlagListPage(): ReactNode {
             <Pager page={page} pageSize={FlagPageSize} totalCount={list.data.totalCount} onPage={setPage} />
           </>
         )}
+      {creating && <CreateFlagDialog project={project} env={env} onClose={() => { setCreating(false); }} />}
     </section>
   );
 }
