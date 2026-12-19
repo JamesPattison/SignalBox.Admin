@@ -5,16 +5,28 @@ export function servePaths(base: string): string[] {
   return [base, `${base}.variation`, `${base}.rollout`, `${base}.rollout.variations`, `${base}.rollout.bucketBy`];
 }
 
+/** The path of a clause's values, in the rule at `ruleBase` (such as `rules[0]`). */
+export function clauseValuesPath(ruleBase: string, clause: number): string {
+  return `${ruleBase}.clauses[${String(clause)}].values`;
+}
+
 /** The paths a clause shows beside its values: everything about the clause but the values. */
-export function clausePaths(rule: number, clause: number): string[] {
-  const base = `rules[${String(rule)}].clauses[${String(clause)}]`;
+export function clausePaths(ruleBase: string, clause: number): string[] {
+  const base = `${ruleBase}.clauses[${String(clause)}]`;
   return [base, `${base}.attribute`, `${base}.op`, `${base}.negate`];
 }
 
-/** The paths a rule shows above its clauses. */
-export function rulePaths(rule: number): string[] {
-  const base = `rules[${String(rule)}]`;
-  return [base, `${base}.id`, `${base}.clauses`];
+/** The paths a rule at `ruleBase` shows above its clauses, and every path of its clauses. */
+export function rulePaths(ruleBase: string): string[] {
+  return [ruleBase, `${ruleBase}.id`, `${ruleBase}.clauses`];
+}
+
+/** Every path the rule at `ruleBase` with `clauseCount` clauses shows. */
+export function ruleAndClausePaths(ruleBase: string, clauseCount: number): string[] {
+  return [
+    ...rulePaths(ruleBase),
+    ...Array.from({ length: clauseCount }, (_, clause) => [...clausePaths(ruleBase, clause), clauseValuesPath(ruleBase, clause)]).flat(),
+  ];
 }
 
 /** The paths a prerequisite row shows. */
@@ -23,16 +35,12 @@ export function prerequisitePaths(index: number): string[] {
   return [base, `${base}.flagKey`, `${base}.variation`];
 }
 
-/** Every path some field of the editor shows, so the rest go to the summary. */
+/** Every path some field of the flag editor shows, so the rest go to the summary. */
 export function claimedPaths(draft: FlagDraft): string[] {
   return [
     'on', 'offVariation', 'prerequisites', 'targets', 'rules',
     ...draft.prerequisites.flatMap((_, index) => prerequisitePaths(index)),
-    ...draft.rules.flatMap((rule, ruleIndex) => [
-      ...rulePaths(ruleIndex),
-      ...servePaths(`rules[${String(ruleIndex)}].serve`),
-      ...rule.clauses.flatMap((_, clauseIndex) => [...clausePaths(ruleIndex, clauseIndex), `rules[${String(ruleIndex)}].clauses[${String(clauseIndex)}].values`]),
-    ]),
+    ...draft.rules.flatMap((rule, index) => [...ruleAndClausePaths(`rules[${String(index)}]`, rule.clauses.length), ...servePaths(`rules[${String(index)}].serve`)]),
     ...servePaths('fallthrough'),
   ];
 }

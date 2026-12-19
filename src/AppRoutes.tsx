@@ -6,6 +6,8 @@ import { FlagEditorPage } from './flags/editor/FlagEditorPage';
 import { FlagListPage } from './flags/FlagListPage';
 import { RootRedirect } from './layout/RootRedirect';
 import { Shell } from './layout/Shell';
+import { SegmentEditorPage } from './segments/SegmentEditorPage';
+import { SegmentListPage } from './segments/SegmentListPage';
 
 /** Every route of the admin UI. */
 export function AppRoutes(): ReactNode {
@@ -17,8 +19,8 @@ export function AppRoutes(): ReactNode {
         <Route path="flags" element={<FlagListPage />} />
         <Route path="flags/:flagKey" element={<FlagEditorPage />} />
         <Route path="flags/:flagKey/definition" element={<DefinitionPage />} />
-        <Route path="segments" element={<PlaceholderPage title="Segments" />} />
-        <Route path="segments/:segmentKey" element={<PlaceholderPage title="Segment" />} />
+        <Route path="segments" element={<SegmentListPage />} />
+        <Route path="segments/:segmentKey" element={<SegmentEditorPage />} />
         <Route path="client-keys" element={<PlaceholderPage title="Client keys" />} />
         <Route path="audit" element={<PlaceholderPage title="Audit log" />} />
       </Route>

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { ChipInput } from '../../components/ChipInput';
 import { FieldMessages } from '../../components/FieldMessages';
 import type { InValueType } from '../clauses/opKinds';
-import { opKind, OpNames, opLabel } from '../clauses/opKinds';
+import { opKind, opLabel } from '../clauses/opKinds';
 import { parseClauseValues } from '../clauses/parseClauseValues';
 import type { ClauseDraft } from './draft';
 import { SegmentValues } from './SegmentValues';
@@ -13,6 +13,8 @@ interface ClauseEditorProps {
   /** The group's name, such as "Condition 1". */
   legend: string;
   clause: ClauseDraft;
+  /** The operators offered. */
+  ops: string[];
   onChange: (clause: ClauseDraft) => void;
   /** Removes the clause; absent when it is the rule's only one. */
   onRemove?: (() => void) | undefined;
@@ -29,7 +31,7 @@ const InTypes: { value: InValueType; label: string }[] = [
 ];
 
 /** One condition: attribute, operator, values (segments for "is in segment") and Not. */
-export function ClauseEditor({ legend, clause, onChange, onRemove, valueMessages, otherMessages }: ClauseEditorProps): ReactNode {
+export function ClauseEditor({ legend, clause, ops, onChange, onRemove, valueMessages, otherMessages }: ClauseEditorProps): ReactNode {
   const messageId = useId();
   const parsed = parseClauseValues(clause.op, clause.raw, clause.valueType);
   const messages = [...('error' in parsed ? [parsed.error] : []), ...valueMessages];
@@ -43,7 +45,7 @@ export function ClauseEditor({ legend, clause, onChange, onRemove, valueMessages
         Not
       </label>
       <select aria-label="Operator" value={clause.op} onChange={(event) => { onChange({ ...clause, op: event.target.value }); }}>
-        {OpNames.map((op) => <option key={op} value={op}>{opLabel(op)}</option>)}
+        {(ops.includes(clause.op) ? ops : [...ops, clause.op]).map((op) => <option key={op} value={op}>{opLabel(op)}</option>)}
       </select>
       {clause.op === 'in' && (
         <select aria-label="Value type" value={clause.valueType} onChange={(event) => { onChange({ ...clause, valueType: event.target.value as InValueType }); }}>

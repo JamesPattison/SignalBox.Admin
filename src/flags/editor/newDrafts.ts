@@ -5,8 +5,8 @@ export function newClause(): ClauseDraft {
   return { attribute: '', op: 'in', raw: [], valueType: 'text', negate: false };
 }
 
-/** A new rule's id: a UUID where the browser can make one. */
-function newRuleId(): string {
+/** A new rule's id: a UUID where the browser can make one (only on secure origins), else a timestamp. */
+export function newRuleId(): string {
   return typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `rule-${String(Date.now())}`;
 }
 

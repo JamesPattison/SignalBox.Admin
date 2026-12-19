@@ -1,0 +1,44 @@
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { Link } from 'react-router';
+import { ApiErrorBanner } from '../components/ApiErrorBanner';
+import { useEnvironmentParams } from '../flags/useEnvironmentParams';
+import '../flags/FlagListPage.css';
+import { CreateSegmentDialog } from './CreateSegmentDialog';
+import { useSegmentList } from './useSegmentList';
+
+/** The environment's segments, with how many keys and rules each has. */
+export function SegmentListPage(): ReactNode {
+  const { project, env } = useEnvironmentParams();
+  const segments = useSegmentList(project, env);
+  const [creating, setCreating] = useState(false);
+  return (
+    <section>
+      <div className="page-heading">
+        <h1>Segments</h1>
+        <button type="button" className="primary" onClick={() => { setCreating(true); }}>New segment</button>
+      </div>
+      <ApiErrorBanner error={segments.error} />
+      {segments.data === undefined
+        ? <p className="page-status">{segments.isError ? '' : 'Loading segments…'}</p>
+        : (
+          <table className="data-table" aria-label="Segments">
+            <thead><tr><th>Key</th><th>Name</th><th>Included</th><th>Excluded</th><th>Rules</th></tr></thead>
+            <tbody>
+              {segments.data.items.map((segment) => (
+                <tr key={segment.key}>
+                  <td><Link to={`/${project}/${env}/segments/${segment.key}`}>{segment.key}</Link></td>
+                  <td>{segment.name}</td>
+                  <td>{segment.definition.included.length}</td>
+                  <td>{segment.definition.excluded.length}</td>
+                  <td>{segment.definition.rules.length}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      {segments.data?.items.length === 0 && <p className="page-status">No segments yet.</p>}
+      {creating && <CreateSegmentDialog project={project} env={env} onClose={() => { setCreating(false); }} />}
+    </section>
+  );
+}

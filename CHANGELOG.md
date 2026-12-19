@@ -8,6 +8,7 @@ All notable changes to the Signalbox admin UI are recorded here. The format foll
 
 ### Added
 
+- Segments: a list with key, name and counts, a New segment dialog, and a segment page for name, included and excluded keys and rules (segmentMatch not offered). Saves carry the segment's version; a conflict offers Reload latest. (#0005)
 - New flag dialog (key, name, description, kind, variations, default variation, browser availability) and a definition page for name, description and variation values and names. Definition saves carry the definition's version; a conflict offers Reload latest. (#0004)
 - The flag page edits one environment's targeting: on/off, the off variation, the default rule as a variation or a percentage rollout, rules with conditions (including segments), individual targets, prerequisites and browser availability. Saves send the version read; a conflict keeps the edits and offers Reload latest; field errors show beside the field. (#0003)
 - #0002 The flag list with search, paging and an On switch per flag; exact messages for network failures, `409`, `503` and `400`, and field-error mapping shared by every form.
