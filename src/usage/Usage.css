@@ -1,0 +1,13 @@
+.usage-badge { display: inline-block; margin-left: 0.5rem; padding: 0.0625rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.usage-badge-unused { background: #fff3d6; color: #7a4d00; }
+.usage-badge-one-value { background: #e1eefa; color: #164f84; }
+.usage-last { margin: 0 0 0.75rem; }
+.usage-chart { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem; margin-bottom: 0.75rem; }
+.usage-bars { display: flex; align-items: flex-end; gap: 0.5rem; height: 8rem; margin: 0; padding: 0; list-style: none; }
+.usage-bars li { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; width: 2.25rem; }
+.usage-bar { display: flex; flex-direction: column-reverse; width: 100%; min-height: 2px; background: #e3e8ed; border-radius: 3px 3px 0 0; overflow: hidden; }
+.usage-bar-part { display: block; min-height: 1px; }
+.usage-day { margin-top: 0.25rem; font-size: 0.75rem; color: #5b6b7b; }
+.usage-legend { margin: 0; padding: 0; list-style: none; font-size: 0.875rem; }
+.usage-legend li { display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; }
+.usage-swatch { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 2px; }

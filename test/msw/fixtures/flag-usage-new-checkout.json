@@ -1,0 +1,14 @@
+{
+  "key": "new-checkout",
+  "lastUsedAt": "2026-12-19T11:59:30Z",
+  "status": "active",
+  "days": [
+    { "date": "2026-12-13", "variations": [] },
+    { "date": "2026-12-14", "variations": [] },
+    { "date": "2026-12-15", "variations": [{ "variation": 0, "count": 10 }, { "variation": 1, "count": 30 }] },
+    { "date": "2026-12-16", "variations": [{ "variation": 0, "count": 20 }, { "variation": 1, "count": 60 }] },
+    { "date": "2026-12-17", "variations": [{ "variation": 0, "count": 25 }, { "variation": 1, "count": 75 }] },
+    { "date": "2026-12-18", "variations": [{ "variation": 0, "count": 30 }, { "variation": 1, "count": 90 }, { "variation": null, "count": 5 }] },
+    { "date": "2026-12-19", "variations": [{ "variation": 0, "count": 35 }, { "variation": 1, "count": 105 }] }
+  ]
+}

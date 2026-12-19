@@ -6,6 +6,10 @@ All notable changes to the Signalbox admin UI are recorded here. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- Flag usage: the flag list has a Last used column ("2 min ago", "Never") with an amber "Unused 7+ days" or blue "Serving one value" badge, and each flag page has a Usage card with a 7-day bar chart per variation and a sentence on what the status means. Refreshes every 30 s. (#0011)
+
 ## [0.2.0] - 2026-12-19
 
 ### Added

@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { components } from '../api/schema';
 import { Switch } from '../components/Switch';
+import { formatLastUsed } from '../usage/formatLastUsed';
+import { UsageBadge } from '../usage/UsageBadge';
 
 /** What the table shows and does. */
 interface FlagTableProps {
@@ -13,14 +15,16 @@ interface FlagTableProps {
   savingKey: string | null;
   /** Called when a switch is used. */
   onToggle: (flagKey: string, on: boolean) => void;
+  /** Each flag's usage by key, once loaded. */
+  usage?: ReadonlyMap<string, components['schemas']['FlagUsageSummaryResponse']>;
 }
 
-/** The flag list's table: key (a link), name, kind, browser availability and the On switch. */
-export function FlagTable({ flags, basePath, savingKey, onToggle }: FlagTableProps): ReactNode {
+/** The flag list's table: key (a link), name, kind, browser availability, last read (with a usage badge) and the On switch. */
+export function FlagTable({ flags, basePath, savingKey, onToggle, usage }: FlagTableProps): ReactNode {
   return (
     <table className="data-table" aria-label="Flags">
       <thead>
-        <tr><th scope="col">Key</th><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Browsers</th><th scope="col">On</th></tr>
+        <tr><th scope="col">Key</th><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Browsers</th><th scope="col">Last used</th><th scope="col">On</th></tr>
       </thead>
       <tbody>
         {flags.map((flag) => (
@@ -29,6 +33,7 @@ export function FlagTable({ flags, basePath, savingKey, onToggle }: FlagTablePro
             <td>{flag.name}</td>
             <td>{flag.kind}</td>
             <td>{flag.clientSideAvailable ? 'Served' : 'Not served'}</td>
+            <td><LastUsed usage={usage?.get(flag.key)} /></td>
             <td>
               <Switch
                 checked={flag.on}
@@ -42,4 +47,13 @@ export function FlagTable({ flags, basePath, savingKey, onToggle }: FlagTablePro
       </tbody>
     </table>
   );
+}
+
+/** A flag's last read and usage badge; blank until usage loads. */
+function LastUsed({ usage }: { usage: components['schemas']['FlagUsageSummaryResponse'] | undefined }): ReactNode {
+  if (usage === undefined) {
+    return null;
+  }
+
+  return <>{formatLastUsed(usage.lastUsedAt)}<UsageBadge status={usage.status} /></>;
 }

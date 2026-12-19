@@ -15,6 +15,12 @@ const flagsByKey: Record<string, unknown> = {
 export const handlers = [
   http.get(`${TestApiUrl}/admin/v1/projects`, () => HttpResponse.json(clone(Fixtures.projects))),
   http.get(`${environmentRoot}/flags`, () => HttpResponse.json(clone(Fixtures.flagList))),
+  http.get(`${environmentRoot}/usage`, () => HttpResponse.json(clone(Fixtures.environmentUsage))),
+  http.get(`${environmentRoot}/schedule`, () => HttpResponse.json(clone(Fixtures.scheduleEmpty))),
+  http.get(`${environmentRoot}/flags/:flagKey/usage`, ({ params }) => HttpResponse.json(clone(
+    String(params['flagKey']) === 'banner-text' ? Fixtures.flagUsageBannerText : { ...Fixtures.flagUsageNewCheckout, key: String(params['flagKey']) },
+  ))),
+  http.get(`${environmentRoot}/flags/:flagKey/schedule`, () => HttpResponse.json(clone(Fixtures.scheduleEmpty))),
   http.get(`${environmentRoot}/flags/:flagKey`, ({ params }) => {
     const flag = flagsByKey[String(params['flagKey'])];
     return flag === undefined

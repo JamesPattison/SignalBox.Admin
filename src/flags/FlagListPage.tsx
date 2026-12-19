@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ApiErrorBanner } from '../components/ApiErrorBanner';
 import { Pager } from '../components/Pager';
@@ -8,6 +8,7 @@ import { FlagTable } from './FlagTable';
 import { useEnvironmentParams } from './useEnvironmentParams';
 import { FlagPageSize, useFlagList } from './useFlagList';
 import { useToggleFlag } from './useToggleFlag';
+import { useEnvironmentUsage } from '../usage/useEnvironmentUsage';
 import './FlagListPage.css';
 
 /** The environment's flags: search, paging, and an On switch per flag (demo step 2). */
@@ -18,6 +19,8 @@ export function FlagListPage(): ReactNode {
   const search = useDebouncedValue(searchText.trim(), 300);
   const list = useFlagList(project, env, search, page);
   const toggle = useToggleFlag(project, env);
+  const usage = useEnvironmentUsage(project, env);
+  const usageByKey = useMemo(() => new Map(usage.data?.flags.map((flag) => [flag.key, flag]) ?? []), [usage.data]);
   const [creating, setCreating] = useState(false);
 
   return (
@@ -43,6 +46,7 @@ export function FlagListPage(): ReactNode {
               basePath={`/${project}/${env}/flags`}
               savingKey={toggle.isPending ? toggle.variables.flagKey : null}
               onToggle={(flagKey, on) => { toggle.mutate({ flagKey, on }); }}
+              usage={usageByKey}
             />
             {list.data.items.length === 0 && <p className="page-status">No flags match.</p>}
             <Pager page={page} pageSize={FlagPageSize} totalCount={list.data.totalCount} onPage={setPage} />

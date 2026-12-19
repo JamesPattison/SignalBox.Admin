@@ -32,6 +32,22 @@ describe('FlagListPage', () => {
     expect(within(table).getByRole('switch', { name: 'new-checkout is on' })).toBeChecked();
   });
 
+  it('FlagListPage_withUsage_shouldShowLastUsedAndBadges', async () => {
+    // Arrange
+    renderApp('/demo/dev/flags');
+
+    // Act
+    const table = await screen.findByRole('table', { name: 'Flags' });
+
+    // Assert
+    expect(within(table).getByRole('columnheader', { name: 'Last used' })).toBeInTheDocument();
+    const beta = await within(table).findByRole('row', { name: /beta-dashboard/ });
+    await waitFor(() => { expect(within(beta).getByText('Never')).toBeInTheDocument(); });
+    expect(within(beta).getByText('Unused 7+ days')).toBeInTheDocument();
+    expect(within(within(table).getByRole('row', { name: /banner-text/ })).getByText('Serving one value')).toBeInTheDocument();
+    expect(within(within(table).getByRole('row', { name: /new-checkout/ })).queryByText(/Unused|Serving one value/)).toBeNull();
+  });
+
   it('FlagListPage_withSearch_shouldRequestSearchParam', async () => {
     // Arrange
     const searches: (string | null)[] = [];

@@ -1,11 +1,15 @@
 import type { components } from '../../src/api/schema';
 import auditPage from './fixtures/audit-page.json';
 import clientKeys from './fixtures/client-keys.json';
+import environmentUsage from './fixtures/environment-usage.json';
 import bannerText from './fixtures/flag-banner-text.json';
 import betaDashboard from './fixtures/flag-beta-dashboard.json';
 import flagList from './fixtures/flag-list.json';
+import flagUsageBannerText from './fixtures/flag-usage-banner-text.json';
+import flagUsageNewCheckout from './fixtures/flag-usage-new-checkout.json';
 import newCheckout from './fixtures/flag-new-checkout.json';
 import projects from './fixtures/projects.json';
+import scheduleEmpty from './fixtures/schedule-empty.json';
 import betaTesters from './fixtures/segment-beta-testers.json';
 import segments from './fixtures/segments.json';
 
@@ -31,6 +35,14 @@ export const Fixtures = {
   clientKeys: clientKeys,
   /** `GET …/dev/audit?page=1&pageSize=3`. */
   auditPage: auditPage as Schemas['PagedResponseOfAuditEventResponse'],
+  /** Usage of every Demo flag in dev (hand-made: the seed has no reads). */
+  environmentUsage: environmentUsage,
+  /** 7 days of reads of `new-checkout`, split between its two variations. */
+  flagUsageNewCheckout: flagUsageNewCheckout as Schemas['FlagUsageResponse'],
+  /** 7 days of reads of `banner-text`, all serving variation 0. */
+  flagUsageBannerText: flagUsageBannerText as Schemas['FlagUsageResponse'],
+  /** An empty schedule. */
+  scheduleEmpty: scheduleEmpty as Schemas['ScheduledChangeListResponse'],
 };
 
 /** A deep copy, so a test can change a fixture without affecting others. */

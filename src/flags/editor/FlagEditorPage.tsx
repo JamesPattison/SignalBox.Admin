@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router';
 import { ApiErrorBanner } from '../../components/ApiErrorBanner';
 import { useEnvironmentParams } from '../useEnvironmentParams';
 import { useFlag } from '../useFlag';
+import { UsageCard } from '../../usage/UsageCard';
 import { FlagEditor } from './FlagEditor';
 import './FlagEditorPage.css';
 
@@ -39,6 +40,7 @@ export function FlagEditorPage(): ReactNode {
         onSaved={() => { setJustSaved(true); setGeneration((value) => value + 1); }}
         onReload={async () => { await flag.refetch(); setJustSaved(false); setGeneration((value) => value + 1); }}
       />
+      <UsageCard project={project} env={env} flag={flag.data} />
     </section>
   );
 }

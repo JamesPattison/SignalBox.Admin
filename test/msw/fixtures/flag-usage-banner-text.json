@@ -1,0 +1,14 @@
+{
+  "key": "banner-text",
+  "lastUsedAt": "2026-12-19T11:58:00Z",
+  "status": "oneValue",
+  "days": [
+    { "date": "2026-12-13", "variations": [{ "variation": 0, "count": 10 }] },
+    { "date": "2026-12-14", "variations": [{ "variation": 0, "count": 10 }] },
+    { "date": "2026-12-15", "variations": [{ "variation": 0, "count": 20 }] },
+    { "date": "2026-12-16", "variations": [{ "variation": 0, "count": 20 }] },
+    { "date": "2026-12-17", "variations": [{ "variation": 0, "count": 20 }] },
+    { "date": "2026-12-18", "variations": [{ "variation": 0, "count": 20 }] },
+    { "date": "2026-12-19", "variations": [{ "variation": 0, "count": 20 }] }
+  ]
+}

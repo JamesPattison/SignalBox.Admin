@@ -1,0 +1,8 @@
+{
+  "staleAfterDays": 7,
+  "flags": [
+    { "key": "banner-text", "lastUsedAt": "2026-12-19T11:58:00Z", "evaluations7d": 120, "status": "oneValue" },
+    { "key": "beta-dashboard", "lastUsedAt": null, "evaluations7d": 0, "status": "unused" },
+    { "key": "new-checkout", "lastUsedAt": "2026-12-19T11:59:30Z", "evaluations7d": 480, "status": "active" }
+  ]
+}
