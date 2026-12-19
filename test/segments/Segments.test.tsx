@@ -141,4 +141,17 @@ describe('Segments', () => {
     await waitFor(() => { expect(app.path()).toBe('/demo/dev/segments/staff'); });
     expect(creates).toEqual([{ key: 'staff', name: 'Staff', definition: { included: [], excluded: [], rules: [] } }]);
   });
+
+  it('SegmentEditorPage_with400OnDefinition_shouldShowIt', async () => {
+    // Arrange
+    recordSegmentSaves(() => HttpResponse.json({ title: 'Validation failed', status: 400, errors: { Definition: ['A definition is required.'] } }, { status: 400 }));
+    const app = await openSegment();
+    await app.user.type(screen.getByRole('textbox', { name: 'Excluded context keys' }), 'user-bob{Enter}');
+
+    // Act
+    await app.user.click(screen.getByRole('button', { name: 'Save' }));
+
+    // Assert
+    expect(await screen.findByText('A definition is required.')).toBeInTheDocument();
+  });
 });

@@ -1,5 +1,7 @@
+import { useId } from 'react';
 import type { ReactNode } from 'react';
 import type { components } from '../../api/schema';
+import { FieldMessages } from '../../components/FieldMessages';
 import type { FieldErrors } from '../../forms/fieldErrors';
 import type { RuleDraft } from './draft';
 import { newRule } from './newDrafts';
@@ -22,9 +24,11 @@ function moved(rules: RuleDraft[], from: number, to: number): RuleDraft[] {
 
 /** The flag's rules, checked in order: add, remove, and move up or down. */
 export function RulesEditor({ rules, variations, onChange, errors }: RulesEditorProps): ReactNode {
+  const headingId = useId();
   return (
-    <section className="editor-section">
-      <h2>Rules</h2>
+    <section className="editor-section" aria-labelledby={headingId}>
+      <h2 id={headingId}>Rules</h2>
+      <FieldMessages messages={errors.at('rules')} />
       {rules.length === 0 && <p className="page-status">No rules. Everyone not targeted gets the default rule.</p>}
       {rules.map((rule, index) => (
         <RuleEditor

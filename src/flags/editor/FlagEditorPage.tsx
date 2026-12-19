@@ -10,6 +10,7 @@ import './FlagEditorPage.css';
 /**
  * A flag's page in one environment. The editor takes a snapshot of the flag when it mounts and keeps it, so a
  * background refetch never replaces what the admin is editing; it remounts only after a save or a "Reload latest".
+ * The first snapshot waits for a fetch made after the page mounted, because a cached copy can be stale.
  */
 export function FlagEditorPage(): ReactNode {
   const { project, env } = useEnvironmentParams();
@@ -18,12 +19,12 @@ export function FlagEditorPage(): ReactNode {
   const [generation, setGeneration] = useState(0);
   const [justSaved, setJustSaved] = useState(false);
   const back = <Link to={`/${project}/${env}/flags`} className="back-link">Back to flags</Link>;
-  if (flag.data === undefined) {
+  if (flag.data === undefined || !flag.isFetchedAfterMount) {
     return (
       <section>
         {back}
         <ApiErrorBanner error={flag.error} />
-        {flag.isPending && <p className="page-status">Loading flag…</p>}
+        {(flag.isPending || flag.isFetching) && <p className="page-status">Loading flag…</p>}
       </section>
     );
   }

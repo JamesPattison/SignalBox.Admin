@@ -228,4 +228,33 @@ describe('FlagEditorPage', () => {
     // Assert
     expect(await screen.findByRole('alert')).toHaveTextContent('Not Found');
   });
+
+  it('FlagEditorPage_reopenedWithStaleCache_shouldShowFreshVersion', async () => {
+    // Arrange
+    const app = renderApp('/demo/dev/flags');
+    await app.user.click(await screen.findByRole('link', { name: 'new-checkout' }));
+    await screen.findByRole('switch', { name: 'new-checkout is on' });
+    await app.user.click(screen.getByRole('link', { name: 'Back to flags' }));
+    server.use(http.get(`${DemoDev}/flags/new-checkout`, () => HttpResponse.json({ ...clone(Fixtures.newCheckout), configuration: { ...clone(Fixtures.newCheckout).configuration, on: false }, version: 8 })));
+
+    // Act
+    await app.user.click(await screen.findByRole('link', { name: 'new-checkout' }));
+
+    // Assert
+    expect(await screen.findByRole('switch', { name: 'new-checkout is off' })).not.toBeChecked();
+  });
+
+  it('FlagEditorPage_saveWith400OnRuleList_shouldShowItUnderRules', async () => {
+    // Arrange
+    recordSaves(() => problem(400, 'Validation failed', { 'Configuration.Rules': ['Rule ids must be unique.'] }));
+    const app = await openEditor('beta-dashboard');
+
+    // Act
+    await app.user.click(screen.getByRole('switch', { name: 'beta-dashboard is on' }));
+    await app.user.click(screen.getByRole('button', { name: 'Save' }));
+
+    // Assert
+    const rules = screen.getByRole('region', { name: 'Rules' });
+    expect(await within(rules).findByText('Rule ids must be unique.')).toBeInTheDocument();
+  });
 });

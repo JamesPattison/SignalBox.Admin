@@ -6,7 +6,7 @@ import { useEnvironmentParams } from '../useEnvironmentParams';
 import { useFlag } from '../useFlag';
 import { DefinitionEditor } from './DefinitionEditor';
 
-/** A flag's definition, shared by every environment: loads the flag, then edits a snapshot of it. */
+/** A flag's definition, shared by every environment: loads the flag fresh, then edits a snapshot of it. */
 export function DefinitionPage(): ReactNode {
   const { project, env } = useEnvironmentParams();
   const { flagKey = '' } = useParams();
@@ -17,8 +17,8 @@ export function DefinitionPage(): ReactNode {
   return (
     <section>
       <Link to={flagPath} className="back-link">Back to the flag</Link>
-      {flag.data === undefined
-        ? <><ApiErrorBanner error={flag.error} />{flag.isPending && <p className="page-status">Loading flag…</p>}</>
+      {flag.data === undefined || !flag.isFetchedAfterMount
+        ? <><ApiErrorBanner error={flag.error} />{(flag.isPending || flag.isFetching) && <p className="page-status">Loading flag…</p>}</>
         : (
           <DefinitionEditor
             key={generation}

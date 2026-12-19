@@ -7,7 +7,7 @@ import '../flags/editor/FlagEditorPage.css';
 import { SegmentEditor } from './SegmentEditor';
 import { useSegment } from './useSegment';
 
-/** A segment's page: loads it, then edits a snapshot that remounts only after a save or "Reload latest". */
+/** A segment's page: loads it fresh, then edits a snapshot that remounts only after a save or "Reload latest". */
 export function SegmentEditorPage(): ReactNode {
   const { project, env } = useEnvironmentParams();
   const { segmentKey = '' } = useParams();
@@ -17,8 +17,8 @@ export function SegmentEditorPage(): ReactNode {
   return (
     <section>
       <Link to={`/${project}/${env}/segments`} className="back-link">Back to segments</Link>
-      {segment.data === undefined
-        ? <><ApiErrorBanner error={segment.error} />{segment.isPending && <p className="page-status">Loading segment…</p>}</>
+      {segment.data === undefined || !segment.isFetchedAfterMount
+        ? <><ApiErrorBanner error={segment.error} />{(segment.isPending || segment.isFetching) && <p className="page-status">Loading segment…</p>}</>
         : (
           <SegmentEditor
             key={generation}

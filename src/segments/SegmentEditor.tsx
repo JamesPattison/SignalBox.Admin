@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { components } from '../api/schema';
+import { FieldMessages } from '../components/FieldMessages';
 import { TextField } from '../components/TextField';
 import { SaveBar } from '../flags/editor/SaveBar';
 import { SaveErrors } from '../flags/editor/SaveErrors';
@@ -47,6 +48,7 @@ export function SegmentEditor({ segment, justSaved, onSaved, onReload }: Segment
       <h1>{loaded.name} <code className="flag-key">{loaded.key}</code></h1>
       <SaveErrors error={save.error} unclaimed={errors.unclaimed(segmentClaimedPaths(draft))} onReload={reload} />
       <TextField label="Name" value={draft.name} onChange={(name) => { change({ name }); }} messages={errors.at('name')} />
+      <FieldMessages messages={errors.at('definition')} />
       <KeyListField legend="Included" hint="Always in the segment." keys={draft.included} onChange={(included) => { change({ included }); }} messages={errors.at('definition.included')} />
       <KeyListField legend="Excluded" hint="Never in the segment, even if a rule matches." keys={draft.excluded} onChange={(excluded) => { change({ excluded }); }} messages={errors.at('definition.excluded')} />
       <SegmentRulesEditor rules={draft.rules} onChange={(rules) => { change({ rules }); }} errors={errors} />

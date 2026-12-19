@@ -11,11 +11,17 @@ type UpdateBody = components['schemas']['UpdateFlagRequest'];
 
 function recordUpdates(respond?: () => Response): UpdateBody[] {
   const updates: UpdateBody[] = [];
-  server.use(http.put(`${DemoDev}/flags/banner-text`, async ({ request }) => {
-    const body = await request.json() as UpdateBody;
-    updates.push(body);
-    return respond?.() ?? HttpResponse.json({ ...clone(Fixtures.bannerText), name: body.name, description: body.description ?? '', variations: body.variations, flagVersion: 2 });
-  }));
+  let saved: components['schemas']['FlagResponse'] | null = null;
+  server.use(
+    http.put(`${DemoDev}/flags/banner-text`, async ({ request }) => {
+      const body = await request.json() as UpdateBody;
+      updates.push(body);
+      saved = { ...clone(Fixtures.bannerText), name: body.name, description: body.description ?? '', variations: body.variations, flagVersion: 2 };
+      return respond?.() ?? HttpResponse.json(saved);
+    }),
+    // Like the API, later reads return what was saved.
+    http.get(`${DemoDev}/flags/banner-text`, () => HttpResponse.json(respond === undefined && saved !== null ? saved : clone(Fixtures.bannerText))),
+  );
   return updates;
 }
 
