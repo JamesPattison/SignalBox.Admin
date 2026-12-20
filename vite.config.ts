@@ -6,8 +6,11 @@ import { defineConfig } from 'vite';
 // X-Forwarded-Proto says https: browsers treat http://localhost as secure, and the API needs it for antiforgery.
 const api = { target: 'http://localhost:5080', changeOrigin: false, headers: { 'X-Forwarded-Proto': 'https' } };
 
+// Prefixes end in a slash: /staff is also the admin's own Staff page, and a reload of it must reach the app.
+const proxy = { '/admin/': api, '/auth/': api, '/staff/': api };
+
 export default defineConfig({
   plugins: [react()],
-  server: { port: 5173, strictPort: true, proxy: { '/admin': api, '/auth': api, '/staff': api } },
-  preview: { port: 5173, strictPort: true, proxy: { '/admin': api, '/auth': api, '/staff': api } },
+  server: { port: 5173, strictPort: true, proxy },
+  preview: { port: 5173, strictPort: true, proxy },
 });

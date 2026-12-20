@@ -6,6 +6,12 @@ All notable changes to the Signalbox admin UI are recorded here. The format foll
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-20
+
+### Fixed
+
+- #0017 Reloading the Staff page (`/staff`) opens it instead of failing: the dev server proxies only `/admin/`, `/auth/` and `/staff/` to the API (#0017).
+
 ## [0.4.0] - 2026-12-20
 
 Sign-in, companies and scoped access (Stage 9). Needs Signalbox API 0.9.1 or later.
