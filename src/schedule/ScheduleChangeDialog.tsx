@@ -11,7 +11,7 @@ import { useCreateScheduledChange } from './useCreateScheduledChange';
 type Mode = 'on' | 'off' | 'variation';
 
 interface ScheduleChangeDialogProps {
-  project: string;
+  product: string;
   env: string;
   flag: components['schemas']['FlagResponse'];
   onClose: () => void;
@@ -25,9 +25,9 @@ export function inAnHour(): string {
 }
 
 /** Schedules one change for a local date and time: turn on, turn off, or serve a variation by default. */
-export function ScheduleChangeDialog({ project, env, flag, onClose }: ScheduleChangeDialogProps): ReactNode {
+export function ScheduleChangeDialog({ product, env, flag, onClose }: ScheduleChangeDialogProps): ReactNode {
   const radioName = useId();
-  const create = useCreateScheduledChange(project, env, flag.key);
+  const create = useCreateScheduledChange(product, env, flag.key);
   const [when, setWhen] = useState(inAnHour);
   const [mode, setMode] = useState<Mode>(flag.configuration.on ? 'off' : 'on');
   const [variation, setVariation] = useState(flag.configuration.fallthrough.variation ?? 0);

@@ -1,7 +1,7 @@
 import { useParams } from 'react-router';
 
-/** The project and environment keys from the route. */
-export function useEnvironmentParams(): { project: string; env: string } {
-  const { project = '', env = '' } = useParams();
-  return { project, env };
+/** The company, product and environment keys from the route `/c/:company/p/:product/e/:env`. */
+export function useEnvironmentParams(): { company: string; product: string; env: string } {
+  const { company = '', product = '', env = '' } = useParams();
+  return { company, product, env };
 }

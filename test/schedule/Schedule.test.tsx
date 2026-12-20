@@ -48,7 +48,7 @@ function recordPosts(root: string): Post[] {
   return posts;
 }
 
-async function scheduleCard(path = '/demo/dev/flags/new-checkout'): Promise<{ app: ReturnType<typeof renderApp>; card: HTMLElement }> {
+async function scheduleCard(path = '/c/demo/p/demo/e/dev/flags/new-checkout'): Promise<{ app: ReturnType<typeof renderApp>; card: HTMLElement }> {
   const app = renderApp(path);
   const card = await screen.findByRole('region', { name: 'Schedule' });
   return { app, card };
@@ -87,7 +87,7 @@ describe('Schedule', () => {
     await app.user.click(within(within(pending).getAllByRole('listitem')[1] as HTMLElement).getByRole('button', { name: 'Cancel this and later steps' }));
 
     // Assert
-    await waitFor(() => { expect(posts).toEqual([{ path: '/admin/v1/projects/demo/environments/dev/flags/new-checkout/schedule/6/cancel', body: { laterSteps: true }, confirm: null }]); });
+    await waitFor(() => { expect(posts).toEqual([{ path: '/admin/v1/companies/demo/products/demo/environments/dev/flags/new-checkout/schedule/6/cancel', body: { laterSteps: true }, confirm: null }]); });
   });
 
   it('ScheduleChangeDialog_turnOff_shouldPostRunAtInUtcAndOn', async () => {
@@ -104,7 +104,7 @@ describe('Schedule', () => {
 
     // Assert
     await waitFor(() => { expect(posts).toHaveLength(1); });
-    expect(posts[0]).toEqual({ path: '/admin/v1/projects/demo/environments/dev/flags/new-checkout/schedule', body: { runAt: toUtcIso('2026-12-20T14:00'), on: false }, confirm: null });
+    expect(posts[0]).toEqual({ path: '/admin/v1/companies/demo/products/demo/environments/dev/flags/new-checkout/schedule', body: { runAt: toUtcIso('2026-12-20T14:00'), on: false }, confirm: null });
     await waitFor(() => { expect(screen.queryByRole('dialog')).toBeNull(); });
   });
 
@@ -144,7 +144,7 @@ describe('Schedule', () => {
     await waitFor(() => { expect(posts).toHaveLength(1); });
     const start = new Date(2026, 11, 20, 9, 0).getTime();
     expect(posts[0]).toEqual({
-      path: '/admin/v1/projects/demo/environments/dev/flags/new-checkout/schedule/rollout',
+      path: '/admin/v1/companies/demo/products/demo/environments/dev/flags/new-checkout/schedule/rollout',
       body: {
         variation: 0, baselineVariation: 1, turnOn: false,
         steps: [10, 25, 50, 100].map((percent, index) => ({ runAt: new Date(start + index * 15 * 60_000).toISOString(), percent })),
@@ -174,7 +174,7 @@ describe('Schedule', () => {
   it('ScheduleChangeDialog_inProduction_shouldAskForConfirmationThenSendHeader', async () => {
     // Arrange
     const posts = recordPosts(DemoProd);
-    const { app, card } = await scheduleCard('/demo/prod/flags/new-checkout');
+    const { app, card } = await scheduleCard('/c/demo/p/demo/e/prod/flags/new-checkout');
     await app.user.click(within(card).getByRole('button', { name: 'Schedule a change' }));
     const dialog = await screen.findByRole('dialog', { name: 'Schedule a change' });
     fireEvent.change(within(dialog).getByLabelText('When'), { target: { value: '2026-12-20T14:00' } });
@@ -194,7 +194,7 @@ describe('Schedule', () => {
     server.use(http.get(`${DemoDev}/schedule`, () => HttpResponse.json({ changes: [change(5, 'pending')] })));
 
     // Act
-    renderApp('/demo/dev/flags');
+    renderApp('/c/demo/p/demo/e/dev/flags');
     const table = await screen.findByRole('table', { name: 'Flags' });
 
     // Assert

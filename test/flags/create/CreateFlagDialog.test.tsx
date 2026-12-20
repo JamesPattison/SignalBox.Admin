@@ -20,7 +20,7 @@ function recordCreates(respond?: () => Response): CreateBody[] {
 }
 
 async function openDialog(): Promise<{ app: ReturnType<typeof renderApp>; dialog: HTMLElement }> {
-  const app = renderApp('/demo/dev/flags');
+  const app = renderApp('/c/demo/p/demo/e/dev/flags');
   await app.user.click(await screen.findByRole('button', { name: 'New flag' }));
   return { app, dialog: screen.getByRole('dialog', { name: 'New flag' }) };
 }
@@ -42,7 +42,7 @@ describe('CreateFlagDialog', () => {
       key: 'dark-mode', name: 'Dark mode', description: '', kind: 'Boolean',
       variations: [{ value: true, name: 'on' }, { value: false, name: 'off' }], defaultVariation: 1, clientSideAvailable: false,
     });
-    await waitFor(() => { expect(app.path()).toBe('/demo/dev/flags/dark-mode'); });
+    await waitFor(() => { expect(app.path()).toBe('/c/demo/p/demo/e/dev/flags/dark-mode'); });
   });
 
   it('CreateFlagDialog_with400OnKey_shouldShowErrorUnderKey', async () => {
@@ -58,7 +58,7 @@ describe('CreateFlagDialog', () => {
     // Assert
     const key = within(dialog).getByRole('textbox', { name: 'Key' });
     await waitFor(() => { expect(key).toHaveAccessibleDescription('A flag with key "dark-mode" already exists.'); });
-    expect(app.path()).toBe('/demo/dev/flags');
+    expect(app.path()).toBe('/c/demo/p/demo/e/dev/flags');
   });
 
   it('CreateFlagDialog_withJsonKindAndBadJson_shouldSayInvalidAndNotSubmit', async () => {

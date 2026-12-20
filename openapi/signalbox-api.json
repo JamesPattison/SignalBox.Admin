@@ -10,14 +10,43 @@
     }
   ],
   "paths": {
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/audit": {
+    "/admin/v1/companies/{companyKey}/my-access": {
+      "get": {
+        "tags": [
+          "Access"
+        ],
+        "parameters": [
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyAccessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/audit": {
       "get": {
         "tags": [
           "Audit"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -46,6 +75,14 @@
             "schema": {
               "type": "integer",
               "format": "int32"
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -76,6 +113,149 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/sign-in": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "parameters": [
+          {
+            "name": "returnUrl",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/auth/dev-sign-in": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "allOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "email": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "returnUrl": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/auth/sign-out": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/auth/invitations/accept": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptInvitationRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptInvitationRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptInvitationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcceptInvitationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/sign-out/continue": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
                 }
               }
             }
@@ -366,14 +546,14 @@
         }
       }
     },
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/client-keys": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/client-keys": {
       "get": {
         "tags": [
           "ClientKeys"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -382,6 +562,14 @@
           },
           {
             "name": "environmentKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -428,7 +616,7 @@
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -437,6 +625,14 @@
           },
           {
             "name": "environmentKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -503,14 +699,14 @@
         }
       }
     },
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/client-keys/{clientKeyId}/revoke": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/client-keys/{clientKeyId}/revoke": {
       "post": {
         "tags": [
           "ClientKeys"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -532,6 +728,14 @@
             "schema": {
               "type": "integer",
               "format": "int64"
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -589,14 +793,103 @@
         }
       }
     },
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags": {
+    "/admin/v1/companies/{companyKey}": {
+      "put": {
+        "tags": [
+          "Company"
+        ],
+        "parameters": [
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameCompanyRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameCompanyRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameCompanyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/audit": {
+      "get": {
+        "tags": [
+          "Company"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponseOfAuditEventResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags": {
       "get": {
         "tags": [
           "Flags"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -640,6 +933,14 @@
               "type": "integer",
               "format": "int32"
             }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -681,7 +982,7 @@
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -690,6 +991,14 @@
           },
           {
             "name": "environmentKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -756,14 +1065,14 @@
         }
       }
     },
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags/{flagKey}": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags/{flagKey}": {
       "get": {
         "tags": [
           "Flags"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -780,6 +1089,14 @@
           },
           {
             "name": "flagKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -826,7 +1143,7 @@
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -843,6 +1160,14 @@
           },
           {
             "name": "flagKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -919,14 +1244,14 @@
         }
       }
     },
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags/{flagKey}/configuration": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags/{flagKey}/configuration": {
       "put": {
         "tags": [
           "Flags"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -943,6 +1268,14 @@
           },
           {
             "name": "flagKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1019,10 +1352,20 @@
         }
       }
     },
-    "/admin/v1/projects": {
+    "/admin/v1/companies/{companyKey}/invitations": {
       "get": {
         "tags": [
-          "Projects"
+          "Invitations"
+        ],
+        "parameters": [
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -1030,7 +1373,57 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListProjectsResponse"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InvitationResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Invitations"
+        ],
+        "parameters": [
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInvitationRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInvitationRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInvitationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateInvitationResponse"
                 }
               }
             }
@@ -1038,14 +1431,313 @@
         }
       }
     },
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/schedule": {
+    "/admin/v1/companies/{companyKey}/invitations/{invitationId}/revoke": {
+      "post": {
+        "tags": [
+          "Invitations"
+        ],
+        "parameters": [
+          {
+            "name": "invitationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/members": {
+      "get": {
+        "tags": [
+          "Members"
+        ],
+        "parameters": [
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MemberResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/members/{personId}": {
+      "delete": {
+        "tags": [
+          "Members"
+        ],
+        "parameters": [
+          {
+            "name": "personId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/members/leave": {
+      "post": {
+        "tags": [
+          "Members"
+        ],
+        "parameters": [
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/products": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListProductsResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/products/{productKey}": {
+      "put": {
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "productKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameProductRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameProductRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameProductRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments": {
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "name": "productKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEnvironmentRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEnvironmentRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEnvironmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvironmentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/schedule": {
       "get": {
         "tags": [
           "Schedule"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1054,6 +1746,14 @@
           },
           {
             "name": "environmentKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1095,14 +1795,14 @@
         }
       }
     },
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags/{flagKey}/schedule": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags/{flagKey}/schedule": {
       "get": {
         "tags": [
           "Schedule"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1119,6 +1819,14 @@
           },
           {
             "name": "flagKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1165,7 +1873,7 @@
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1182,6 +1890,14 @@
           },
           {
             "name": "flagKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1248,14 +1964,14 @@
         }
       }
     },
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags/{flagKey}/schedule/rollout": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags/{flagKey}/schedule/rollout": {
       "post": {
         "tags": [
           "Schedule"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1272,6 +1988,14 @@
           },
           {
             "name": "flagKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1338,14 +2062,14 @@
         }
       }
     },
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags/{flagKey}/schedule/{scheduledChangeId}/cancel": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags/{flagKey}/schedule/{scheduledChangeId}/cancel": {
       "post": {
         "tags": [
           "Schedule"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1375,6 +2099,14 @@
             "schema": {
               "type": "integer",
               "format": "int64"
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -1678,14 +2410,14 @@
         }
       }
     },
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/segments": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/segments": {
       "get": {
         "tags": [
           "Segments"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1694,6 +2426,14 @@
           },
           {
             "name": "environmentKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1740,7 +2480,7 @@
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1749,6 +2489,14 @@
           },
           {
             "name": "environmentKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1815,14 +2563,14 @@
         }
       }
     },
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/segments/{segmentKey}": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/segments/{segmentKey}": {
       "get": {
         "tags": [
           "Segments"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1839,6 +2587,14 @@
           },
           {
             "name": "segmentKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1885,7 +2641,7 @@
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1902,6 +2658,14 @@
           },
           {
             "name": "segmentKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1978,14 +2742,421 @@
         }
       }
     },
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/usage": {
+    "/staff/v1/companies": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StaffCompanyResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCompanyRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCompanyRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCompanyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffCompanyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/teams": {
+      "get": {
+        "tags": [
+          "Teams"
+        ],
+        "parameters": [
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TeamResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Teams"
+        ],
+        "parameters": [
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTeamRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTeamRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTeamRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/teams/{teamId}": {
+      "put": {
+        "tags": [
+          "Teams"
+        ],
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameTeamRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameTeamRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameTeamRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Teams"
+        ],
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/teams/{teamId}/members": {
+      "post": {
+        "tags": [
+          "Teams"
+        ],
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddTeamMemberRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddTeamMemberRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddTeamMemberRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/teams/{teamId}/members/{personId}": {
+      "delete": {
+        "tags": [
+          "Teams"
+        ],
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "personId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/teams/{teamId}/grants": {
+      "post": {
+        "tags": [
+          "Teams"
+        ],
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddGrantRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddGrantRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddGrantRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GrantResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/teams/{teamId}/grants/{grantId}": {
+      "delete": {
+        "tags": [
+          "Teams"
+        ],
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "grantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "companyKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/usage": {
       "get": {
         "tags": [
           "Usage"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -1994,6 +3165,14 @@
           },
           {
             "name": "environmentKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -2035,14 +3214,14 @@
         }
       }
     },
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags/{flagKey}/usage": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags/{flagKey}/usage": {
       "get": {
         "tags": [
           "Usage"
         ],
         "parameters": [
           {
-            "name": "projectKey",
+            "name": "productKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -2059,6 +3238,14 @@
           },
           {
             "name": "flagKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -2103,12 +3290,70 @@
   },
   "components": {
     "schemas": {
+      "AcceptInvitationRequest": {
+        "required": [
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "AcceptInvitationResponse": {
+        "required": [
+          "companyKey"
+        ],
+        "type": "object",
+        "properties": {
+          "companyKey": {
+            "type": "string"
+          }
+        }
+      },
+      "AddGrantRequest": {
+        "required": [
+          "role"
+        ],
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "productKey": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "environmentKey": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "AddTeamMemberRequest": {
+        "required": [
+          "personId"
+        ],
+        "type": "object",
+        "properties": {
+          "personId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
       "AuditEventResponse": {
         "required": [
           "id",
           "event",
           "entityKey",
           "actor",
+          "actorIsStaff",
           "description",
           "occurredAt"
         ],
@@ -2126,6 +3371,9 @@
           },
           "actor": {
             "type": "string"
+          },
+          "actorIsStaff": {
+            "type": "boolean"
           },
           "description": {
             "type": "string"
@@ -2243,6 +3491,25 @@
           }
         }
       },
+      "CompanySummaryResponse": {
+        "required": [
+          "key",
+          "name",
+          "isMember"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "isMember": {
+            "type": "boolean"
+          }
+        }
+      },
       "CreateClientKeyRequest": {
         "required": [
           "name",
@@ -2264,6 +3531,40 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "CreateCompanyRequest": {
+        "required": [
+          "key",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateEnvironmentRequest": {
+        "required": [
+          "key",
+          "name",
+          "requiresConfirmation"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "requiresConfirmation": {
+            "type": "boolean"
           }
         }
       },
@@ -2305,6 +3606,72 @@
           },
           "clientSideAvailable": {
             "type": "boolean"
+          }
+        }
+      },
+      "CreateInvitationRequest": {
+        "required": [
+          "email",
+          "teamIds"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "teamIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "CreateInvitationResponse": {
+        "required": [
+          "id",
+          "email",
+          "expiresAt",
+          "link"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "link": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateProductRequest": {
+        "required": [
+          "key",
+          "name",
+          "environments"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateEnvironmentRequest"
+            }
           }
         }
       },
@@ -2380,6 +3747,48 @@
           },
           "definition": {
             "$ref": "#/components/schemas/SegmentDefinitionDto"
+          }
+        }
+      },
+      "CreateTeamRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "EnvironmentAccessResponse": {
+        "required": [
+          "key",
+          "capabilities"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "company.manage",
+                "members.manage",
+                "products.create",
+                "billing.manage",
+                "product.manage",
+                "flags.create",
+                "flags.read",
+                "flags.write",
+                "flags.schedule",
+                "keys.manage",
+                "audit.read"
+              ],
+              "type": "string"
+            }
           }
         }
       },
@@ -2685,6 +4094,68 @@
           }
         }
       },
+      "GrantResponse": {
+        "required": [
+          "id",
+          "role"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "role": {
+            "type": "string"
+          },
+          "productKey": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "environmentKey": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "InvitationResponse": {
+        "required": [
+          "id",
+          "email",
+          "createdAt",
+          "expiresAt",
+          "teamIds"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "teamIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
       "JsonElement": {},
       "ListClientKeysResponse": {
         "required": [
@@ -2700,7 +4171,7 @@
           }
         }
       },
-      "ListProjectsResponse": {
+      "ListProductsResponse": {
         "required": [
           "items"
         ],
@@ -2709,7 +4180,7 @@
           "items": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ProjectResponse"
+              "$ref": "#/components/schemas/ProductResponse"
             }
           }
         }
@@ -2725,6 +4196,124 @@
             "items": {
               "$ref": "#/components/schemas/SegmentResponse"
             }
+          }
+        }
+      },
+      "MemberResponse": {
+        "required": [
+          "personId",
+          "email",
+          "displayName",
+          "joinedAt",
+          "teams"
+        ],
+        "type": "object",
+        "properties": {
+          "personId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "joinedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "teams": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberTeamResponse"
+            }
+          }
+        }
+      },
+      "MemberTeamResponse": {
+        "required": [
+          "id",
+          "name",
+          "isOwners"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "isOwners": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MeResponse": {
+        "required": [
+          "signedInEmail",
+          "companies"
+        ],
+        "type": "object",
+        "properties": {
+          "person": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PersonResponse"
+              }
+            ]
+          },
+          "signedInEmail": {
+            "type": "string"
+          },
+          "companies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanySummaryResponse"
+            }
+          }
+        }
+      },
+      "MyAccessResponse": {
+        "required": [
+          "company",
+          "products",
+          "isStaffView"
+        ],
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "company.manage",
+                "members.manage",
+                "products.create",
+                "billing.manage",
+                "product.manage",
+                "flags.create",
+                "flags.read",
+                "flags.write",
+                "flags.schedule",
+                "keys.manage",
+                "audit.read"
+              ],
+              "type": "string"
+            }
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductAccessResponse"
+            }
+          },
+          "isStaffView": {
+            "type": "boolean"
           }
         }
       },
@@ -2786,6 +4375,30 @@
           }
         }
       },
+      "PersonResponse": {
+        "required": [
+          "id",
+          "email",
+          "displayName",
+          "isStaff"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "isStaff": {
+            "type": "boolean"
+          }
+        }
+      },
       "PrerequisiteDto": {
         "required": [
           "flagKey",
@@ -2838,7 +4451,45 @@
           }
         }
       },
-      "ProjectResponse": {
+      "ProductAccessResponse": {
+        "required": [
+          "key",
+          "capabilities",
+          "environments"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "company.manage",
+                "members.manage",
+                "products.create",
+                "billing.manage",
+                "product.manage",
+                "flags.create",
+                "flags.read",
+                "flags.write",
+                "flags.schedule",
+                "keys.manage",
+                "audit.read"
+              ],
+              "type": "string"
+            }
+          },
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EnvironmentAccessResponse"
+            }
+          }
+        }
+      },
+      "ProductResponse": {
         "required": [
           "key",
           "name",
@@ -2857,6 +4508,39 @@
             "items": {
               "$ref": "#/components/schemas/EnvironmentResponse"
             }
+          }
+        }
+      },
+      "RenameCompanyRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "RenameProductRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "RenameTeamRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
           }
         }
       },
@@ -3112,6 +4796,31 @@
           }
         }
       },
+      "StaffCompanyResponse": {
+        "required": [
+          "key",
+          "name",
+          "createdAt",
+          "memberCount"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "memberCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "TargetDto": {
         "required": [
           "variation",
@@ -3127,6 +4836,60 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          }
+        }
+      },
+      "TeamMemberResponse": {
+        "required": [
+          "personId",
+          "email",
+          "displayName"
+        ],
+        "type": "object",
+        "properties": {
+          "personId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          }
+        }
+      },
+      "TeamResponse": {
+        "required": [
+          "id",
+          "name",
+          "isOwners",
+          "members",
+          "grants"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "isOwners": {
+            "type": "boolean"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamMemberResponse"
+            }
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GrantResponse"
             }
           }
         }
@@ -3312,7 +5075,13 @@
   },
   "tags": [
     {
+      "name": "Access"
+    },
+    {
       "name": "Audit"
+    },
+    {
+      "name": "Auth"
     },
     {
       "name": "Client"
@@ -3321,10 +5090,19 @@
       "name": "ClientKeys"
     },
     {
+      "name": "Company"
+    },
+    {
       "name": "Flags"
     },
     {
-      "name": "Projects"
+      "name": "Invitations"
+    },
+    {
+      "name": "Members"
+    },
+    {
+      "name": "Products"
     },
     {
       "name": "Schedule"
@@ -3334,6 +5112,12 @@
     },
     {
       "name": "Segments"
+    },
+    {
+      "name": "Staff"
+    },
+    {
+      "name": "Teams"
     },
     {
       "name": "Usage"

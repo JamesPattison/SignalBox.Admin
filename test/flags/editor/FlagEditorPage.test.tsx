@@ -30,7 +30,7 @@ function problem(status: number, title: string, errors?: Record<string, string[]
 }
 
 async function openEditor(flagKey: string): Promise<ReturnType<typeof renderApp>> {
-  const app = renderApp(`/demo/dev/flags/${flagKey}`);
+  const app = renderApp(`/c/demo/p/demo/e/dev/flags/${flagKey}`);
   await screen.findByRole('heading', { level: 1 });
   return app;
 }
@@ -223,7 +223,7 @@ describe('FlagEditorPage', () => {
 
   it('FlagEditorPage_withUnknownFlag_shouldShowNotFound', async () => {
     // Act
-    renderApp('/demo/dev/flags/missing');
+    renderApp('/c/demo/p/demo/e/dev/flags/missing');
 
     // Assert
     expect(await screen.findByRole('alert')).toHaveTextContent('Not Found');
@@ -231,7 +231,7 @@ describe('FlagEditorPage', () => {
 
   it('FlagEditorPage_reopenedWithStaleCache_shouldShowFreshVersion', async () => {
     // Arrange
-    const app = renderApp('/demo/dev/flags');
+    const app = renderApp('/c/demo/p/demo/e/dev/flags');
     await app.user.click(await screen.findByRole('link', { name: 'new-checkout' }));
     await screen.findByRole('switch', { name: 'new-checkout is on' });
     await app.user.click(screen.getByRole('link', { name: 'Back to flags' }));

@@ -21,7 +21,7 @@ function recordConfigSaves(status = 200): unknown[] {
 describe('FlagListPage', () => {
   it('FlagListPage_withSeed_shouldListThreeFlags', async () => {
     // Arrange
-    renderApp('/demo/dev/flags');
+    renderApp('/c/demo/p/demo/e/dev/flags');
 
     // Act
     const table = await screen.findByRole('table', { name: 'Flags' });
@@ -34,7 +34,7 @@ describe('FlagListPage', () => {
 
   it('FlagListPage_withUsage_shouldShowLastUsedAndBadges', async () => {
     // Arrange
-    renderApp('/demo/dev/flags');
+    renderApp('/c/demo/p/demo/e/dev/flags');
 
     // Act
     const table = await screen.findByRole('table', { name: 'Flags' });
@@ -55,7 +55,7 @@ describe('FlagListPage', () => {
       searches.push(new URL(request.url).searchParams.get('Search'));
       return HttpResponse.json(clone(Fixtures.flagList));
     }));
-    const app = renderApp('/demo/dev/flags');
+    const app = renderApp('/c/demo/p/demo/e/dev/flags');
     await screen.findByRole('table', { name: 'Flags' });
 
     // Act
@@ -68,7 +68,7 @@ describe('FlagListPage', () => {
   it('FlagListPage_toggleOff_shouldPutConfigWithOnFalseAndExpectedVersion', async () => {
     // Arrange
     const saves = recordConfigSaves();
-    const app = renderApp('/demo/dev/flags');
+    const app = renderApp('/c/demo/p/demo/e/dev/flags');
 
     // Act
     await app.user.click(await screen.findByRole('switch', { name: 'new-checkout is on' }));
@@ -85,7 +85,7 @@ describe('FlagListPage', () => {
   it('FlagListPage_toggleWith409_shouldShowConflictMessageAndKeepRow', async () => {
     // Arrange
     const saves = recordConfigSaves(409);
-    const app = renderApp('/demo/dev/flags');
+    const app = renderApp('/c/demo/p/demo/e/dev/flags');
 
     // Act
     await app.user.click(await screen.findByRole('switch', { name: 'new-checkout is on' }));
@@ -101,7 +101,7 @@ describe('FlagListPage', () => {
     server.use(http.get(`${DemoDev}/flags`, () => HttpResponse.error()));
 
     // Act
-    renderApp('/demo/dev/flags');
+    renderApp('/c/demo/p/demo/e/dev/flags');
 
     // Assert
     expect(await screen.findByRole('alert')).toHaveTextContent("Can't reach the Signalbox API at http://localhost:5080. Is it running?");
@@ -110,7 +110,7 @@ describe('FlagListPage', () => {
   it('FlagListPage_with503OnToggle_shouldShowDatabaseUnavailable', async () => {
     // Arrange
     recordConfigSaves(503);
-    const app = renderApp('/demo/dev/flags');
+    const app = renderApp('/c/demo/p/demo/e/dev/flags');
 
     // Act
     await app.user.click(await screen.findByRole('switch', { name: 'new-checkout is on' }));
@@ -126,7 +126,7 @@ describe('FlagListPage', () => {
       pages.push(new URL(request.url).searchParams.get('Page'));
       return HttpResponse.json({ ...clone(Fixtures.flagList), totalCount: 120 });
     }));
-    const app = renderApp('/demo/dev/flags');
+    const app = renderApp('/c/demo/p/demo/e/dev/flags');
     await screen.findByText('Page 1 of 3');
 
     // Act
@@ -138,12 +138,12 @@ describe('FlagListPage', () => {
 
   it('FlagListPage_flagKey_shouldLinkToFlagPage', async () => {
     // Arrange
-    renderApp('/demo/dev/flags');
+    renderApp('/c/demo/p/demo/e/dev/flags');
 
     // Act
     const link = await screen.findByRole('link', { name: 'new-checkout' });
 
     // Assert
-    expect(link).toHaveAttribute('href', '/demo/dev/flags/new-checkout');
+    expect(link).toHaveAttribute('href', '/c/demo/p/demo/e/dev/flags/new-checkout');
   });
 });

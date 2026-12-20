@@ -13,7 +13,7 @@ import './Schedule.css';
 type Change = components['schemas']['ScheduledChangeResponse'];
 
 interface ScheduleCardProps {
-  project: string;
+  product: string;
   env: string;
   flag: components['schemas']['FlagResponse'];
 }
@@ -28,10 +28,10 @@ function statusLabel(change: Change): string {
 }
 
 /** The flag page's Schedule card: pending changes with Cancel, recent history, and the two scheduling dialogs. */
-export function ScheduleCard({ project, env, flag }: ScheduleCardProps): ReactNode {
+export function ScheduleCard({ product, env, flag }: ScheduleCardProps): ReactNode {
   const headingId = useId();
-  const schedule = useFlagSchedule(project, env, flag.key);
-  const cancel = useCancelScheduledChange(project, env, flag.key);
+  const schedule = useFlagSchedule(product, env, flag.key);
+  const cancel = useCancelScheduledChange(product, env, flag.key);
   const [dialog, setDialog] = useState<'change' | 'rollout' | null>(null);
   const changes = schedule.data?.changes ?? [];
   const pending = changes.filter((change) => change.status === 'pending');
@@ -79,8 +79,8 @@ export function ScheduleCard({ project, env, flag }: ScheduleCardProps): ReactNo
           </ul>
         </>
       )}
-      {dialog === 'change' && <ScheduleChangeDialog project={project} env={env} flag={flag} onClose={() => { setDialog(null); }} />}
-      {dialog === 'rollout' && <RolloutPlanDialog project={project} env={env} flag={flag} onClose={() => { setDialog(null); }} />}
+      {dialog === 'change' && <ScheduleChangeDialog product={product} env={env} flag={flag} onClose={() => { setDialog(null); }} />}
+      {dialog === 'rollout' && <RolloutPlanDialog product={product} env={env} flag={flag} onClose={() => { setDialog(null); }} />}
     </section>
   );
 }

@@ -10,7 +10,7 @@ import { UsageBadge } from '../usage/UsageBadge';
 interface FlagTableProps {
   /** The flags on this page. */
   flags: components['schemas']['FlagSummaryResponse'][];
-  /** Where flag links point: `/{project}/{env}/flags`. */
+  /** Where flag links point: `/{product}/{env}/flags`. */
   basePath: string;
   /** The flag being saved, whose switch is disabled. */
   savingKey: string | null;

@@ -26,7 +26,7 @@ function recordUpdates(respond?: () => Response): UpdateBody[] {
 }
 
 async function openDefinition(): Promise<ReturnType<typeof renderApp>> {
-  const app = renderApp('/demo/dev/flags/banner-text');
+  const app = renderApp('/c/demo/p/demo/e/dev/flags/banner-text');
   await app.user.click(await screen.findByRole('link', { name: 'Edit definition' }));
   await screen.findByRole('heading', { name: 'Edit Banner text' });
   return app;
@@ -51,7 +51,7 @@ describe('DefinitionEditor', () => {
       name: 'Home banner', description: 'The welcome banner on the home page.',
       variations: [{ value: 'Welcome to Signalbox', name: 'default' }, { value: 'Welcome, UK visitors', name: 'uk' }], expectedVersion: 1,
     });
-    await waitFor(() => { expect(app.path()).toBe('/demo/dev/flags/banner-text'); });
+    await waitFor(() => { expect(app.path()).toBe('/c/demo/p/demo/e/dev/flags/banner-text'); });
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Home banner');
   });
 

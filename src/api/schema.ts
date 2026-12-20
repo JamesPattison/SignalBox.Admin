@@ -4,7 +4,44 @@
  */
 
 export interface paths {
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/audit": {
+    "/admin/v1/companies/{companyKey}/my-access": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MyAccessResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/audit": {
         parameters: {
             query?: never;
             header?: never;
@@ -19,8 +56,9 @@ export interface paths {
                 };
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -51,6 +89,224 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/sign-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    returnUrl?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/dev-sign-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/x-www-form-urlencoded": {
+                        email?: string;
+                    } & {
+                        returnUrl?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/sign-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/invitations/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AcceptInvitationRequest"];
+                    "text/json": components["schemas"]["AcceptInvitationRequest"];
+                    "application/*+json": components["schemas"]["AcceptInvitationRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AcceptInvitationResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/sign-out/continue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MeResponse"];
                     };
                 };
             };
@@ -282,7 +538,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/client-keys": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/client-keys": {
         parameters: {
             query?: never;
             header?: never;
@@ -294,8 +550,9 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -336,8 +593,9 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -392,7 +650,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/client-keys/{clientKeyId}/revoke": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/client-keys/{clientKeyId}/revoke": {
         parameters: {
             query?: never;
             header?: never;
@@ -406,9 +664,10 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
                     clientKeyId: number;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -467,7 +726,88 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags": {
+    "/admin/v1/companies/{companyKey}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RenameCompanyRequest"];
+                    "text/json": components["schemas"]["RenameCompanyRequest"];
+                    "application/*+json": components["schemas"]["RenameCompanyRequest"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                };
+                header?: never;
+                path: {
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedResponseOfAuditEventResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags": {
         parameters: {
             query?: never;
             header?: never;
@@ -484,8 +824,9 @@ export interface paths {
                 };
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -526,8 +867,9 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -582,7 +924,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags/{flagKey}": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags/{flagKey}": {
         parameters: {
             query?: never;
             header?: never;
@@ -594,9 +936,10 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
                     flagKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -636,9 +979,10 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
                     flagKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -703,7 +1047,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags/{flagKey}/configuration": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags/{flagKey}/configuration": {
         parameters: {
             query?: never;
             header?: never;
@@ -716,9 +1060,10 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
                     flagKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -783,7 +1128,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects": {
+    "/admin/v1/companies/{companyKey}/invitations": {
         parameters: {
             query?: never;
             header?: never;
@@ -794,7 +1139,9 @@ export interface paths {
             parameters: {
                 query?: never;
                 header?: never;
-                path?: never;
+                path: {
+                    companyKey: string;
+                };
                 cookie?: never;
             };
             requestBody?: never;
@@ -805,7 +1152,107 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["ListProjectsResponse"];
+                        "application/json": components["schemas"]["InvitationResponse"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateInvitationRequest"];
+                    "text/json": components["schemas"]["CreateInvitationRequest"];
+                    "application/*+json": components["schemas"]["CreateInvitationRequest"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CreateInvitationResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/invitations/{invitationId}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    invitationId: string;
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MemberResponse"][];
                     };
                 };
             };
@@ -818,7 +1265,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/schedule": {
+    "/admin/v1/companies/{companyKey}/members/{personId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    personId: string;
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/members/leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/products": {
         parameters: {
             query?: never;
             header?: never;
@@ -830,8 +1348,159 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ListProductsResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateProductRequest"];
+                    "text/json": components["schemas"]["CreateProductRequest"];
+                    "application/*+json": components["schemas"]["CreateProductRequest"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProductResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/products/{productKey}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    productKey: string;
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RenameProductRequest"];
+                    "text/json": components["schemas"]["RenameProductRequest"];
+                    "application/*+json": components["schemas"]["RenameProductRequest"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    productKey: string;
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateEnvironmentRequest"];
+                    "text/json": components["schemas"]["CreateEnvironmentRequest"];
+                    "application/*+json": components["schemas"]["CreateEnvironmentRequest"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["EnvironmentResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    productKey: string;
                     environmentKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -874,7 +1543,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags/{flagKey}/schedule": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags/{flagKey}/schedule": {
         parameters: {
             query?: never;
             header?: never;
@@ -886,9 +1555,10 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
                     flagKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -929,9 +1599,10 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
                     flagKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -986,7 +1657,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags/{flagKey}/schedule/rollout": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags/{flagKey}/schedule/rollout": {
         parameters: {
             query?: never;
             header?: never;
@@ -1000,9 +1671,10 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
                     flagKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -1057,7 +1729,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags/{flagKey}/schedule/{scheduledChangeId}/cancel": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags/{flagKey}/schedule/{scheduledChangeId}/cancel": {
         parameters: {
             query?: never;
             header?: never;
@@ -1071,10 +1743,11 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
                     flagKey: string;
                     scheduledChangeId: number;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -1334,7 +2007,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/segments": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/segments": {
         parameters: {
             query?: never;
             header?: never;
@@ -1346,8 +2019,9 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -1388,8 +2062,9 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -1444,7 +2119,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/segments/{segmentKey}": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/segments/{segmentKey}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1456,9 +2131,10 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
                     segmentKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -1498,9 +2174,10 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
                     segmentKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -1565,7 +2242,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/usage": {
+    "/staff/v1/companies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StaffCompanyResponse"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateCompanyRequest"];
+                    "text/json": components["schemas"]["CreateCompanyRequest"];
+                    "application/*+json": components["schemas"]["CreateCompanyRequest"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StaffCompanyResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/teams": {
         parameters: {
             query?: never;
             header?: never;
@@ -1577,8 +2314,295 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TeamResponse"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateTeamRequest"];
+                    "text/json": components["schemas"]["CreateTeamRequest"];
+                    "application/*+json": components["schemas"]["CreateTeamRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TeamResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/teams/{teamId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    teamId: string;
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RenameTeamRequest"];
+                    "text/json": components["schemas"]["RenameTeamRequest"];
+                    "application/*+json": components["schemas"]["RenameTeamRequest"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    teamId: string;
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/teams/{teamId}/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    teamId: string;
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AddTeamMemberRequest"];
+                    "text/json": components["schemas"]["AddTeamMemberRequest"];
+                    "application/*+json": components["schemas"]["AddTeamMemberRequest"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/teams/{teamId}/members/{personId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    teamId: string;
+                    personId: string;
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/teams/{teamId}/grants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    teamId: string;
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AddGrantRequest"];
+                    "text/json": components["schemas"]["AddGrantRequest"];
+                    "application/*+json": components["schemas"]["AddGrantRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GrantResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/teams/{teamId}/grants/{grantId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    teamId: string;
+                    grantId: string;
+                    companyKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    productKey: string;
                     environmentKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -1621,7 +2645,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/v1/projects/{projectKey}/environments/{environmentKey}/flags/{flagKey}/usage": {
+    "/admin/v1/companies/{companyKey}/products/{productKey}/environments/{environmentKey}/flags/{flagKey}/usage": {
         parameters: {
             query?: never;
             header?: never;
@@ -1633,9 +2657,10 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    projectKey: string;
+                    productKey: string;
                     environmentKey: string;
                     flagKey: string;
+                    companyKey: string;
                 };
                 cookie?: never;
             };
@@ -1682,12 +2707,28 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AcceptInvitationRequest: {
+            token: string;
+        };
+        AcceptInvitationResponse: {
+            companyKey: string;
+        };
+        AddGrantRequest: {
+            role: string;
+            productKey?: null | string;
+            environmentKey?: null | string;
+        };
+        AddTeamMemberRequest: {
+            /** Format: uuid */
+            personId: string;
+        };
         AuditEventResponse: {
             /** Format: int64 */
             id: number;
             event: string;
             entityKey: string;
             actor: string;
+            actorIsStaff: boolean;
             description: string;
             before?: null | components["schemas"]["JsonElement"];
             after?: null | components["schemas"]["JsonElement"];
@@ -1717,10 +2758,24 @@ export interface components {
             key?: null | string;
             kind: string;
         };
+        CompanySummaryResponse: {
+            key: string;
+            name: string;
+            isMember: boolean;
+        };
         CreateClientKeyRequest: {
             name: string;
             allowedOrigins: string[];
             kind?: null | string;
+        };
+        CreateCompanyRequest: {
+            key: string;
+            name: string;
+        };
+        CreateEnvironmentRequest: {
+            key: string;
+            name: string;
+            requiresConfirmation: boolean;
         };
         CreateFlagRequest: {
             key: string;
@@ -1731,6 +2786,23 @@ export interface components {
             /** Format: int32 */
             defaultVariation: number;
             clientSideAvailable: boolean;
+        };
+        CreateInvitationRequest: {
+            email: string;
+            teamIds: string[];
+        };
+        CreateInvitationResponse: {
+            /** Format: uuid */
+            id: string;
+            email: string;
+            /** Format: date-time */
+            expiresAt: string;
+            link: string;
+        };
+        CreateProductRequest: {
+            key: string;
+            name: string;
+            environments: components["schemas"]["CreateEnvironmentRequest"][];
         };
         CreateRolloutPlanRequest: {
             /** Format: int32 */
@@ -1750,6 +2822,13 @@ export interface components {
             key: string;
             name: string;
             definition: components["schemas"]["SegmentDefinitionDto"];
+        };
+        CreateTeamRequest: {
+            name: string;
+        };
+        EnvironmentAccessResponse: {
+            key: string;
+            capabilities: ("company.manage" | "members.manage" | "products.create" | "billing.manage" | "product.manage" | "flags.create" | "flags.read" | "flags.write" | "flags.schedule" | "keys.manage" | "audit.read")[];
         };
         EnvironmentResponse: {
             key: string;
@@ -1829,15 +2908,57 @@ export interface components {
             evaluations7d: number;
             status: string;
         };
+        GrantResponse: {
+            /** Format: uuid */
+            id: string;
+            role: string;
+            productKey?: null | string;
+            environmentKey?: null | string;
+        };
+        InvitationResponse: {
+            /** Format: uuid */
+            id: string;
+            email: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            expiresAt: string;
+            teamIds: string[];
+        };
         JsonElement: unknown;
         ListClientKeysResponse: {
             items: components["schemas"]["ClientKeyResponse"][];
         };
-        ListProjectsResponse: {
-            items: components["schemas"]["ProjectResponse"][];
+        ListProductsResponse: {
+            items: components["schemas"]["ProductResponse"][];
         };
         ListSegmentsResponse: {
             items: components["schemas"]["SegmentResponse"][];
+        };
+        MemberResponse: {
+            /** Format: uuid */
+            personId: string;
+            email: string;
+            displayName: string;
+            /** Format: date-time */
+            joinedAt: string;
+            teams: components["schemas"]["MemberTeamResponse"][];
+        };
+        MemberTeamResponse: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            isOwners: boolean;
+        };
+        MeResponse: {
+            person?: null | components["schemas"]["PersonResponse"];
+            signedInEmail: string;
+            companies: components["schemas"]["CompanySummaryResponse"][];
+        };
+        MyAccessResponse: {
+            company: ("company.manage" | "members.manage" | "products.create" | "billing.manage" | "product.manage" | "flags.create" | "flags.read" | "flags.write" | "flags.schedule" | "keys.manage" | "audit.read")[];
+            products: components["schemas"]["ProductAccessResponse"][];
+            isStaffView: boolean;
         };
         PagedResponseOfAuditEventResponse: {
             items: components["schemas"]["AuditEventResponse"][];
@@ -1857,6 +2978,13 @@ export interface components {
             /** Format: int32 */
             pageSize: number;
         };
+        PersonResponse: {
+            /** Format: uuid */
+            id: string;
+            email: string;
+            displayName: string;
+            isStaff: boolean;
+        };
         PrerequisiteDto: {
             flagKey: string;
             /** Format: int32 */
@@ -1870,10 +2998,24 @@ export interface components {
             detail?: null | string;
             instance?: null | string;
         };
-        ProjectResponse: {
+        ProductAccessResponse: {
+            key: string;
+            capabilities: ("company.manage" | "members.manage" | "products.create" | "billing.manage" | "product.manage" | "flags.create" | "flags.read" | "flags.write" | "flags.schedule" | "keys.manage" | "audit.read")[];
+            environments: components["schemas"]["EnvironmentAccessResponse"][];
+        };
+        ProductResponse: {
             key: string;
             name: string;
             environments: components["schemas"]["EnvironmentResponse"][];
+        };
+        RenameCompanyRequest: {
+            name: string;
+        };
+        RenameProductRequest: {
+            name: string;
+        };
+        RenameTeamRequest: {
+            name: string;
         };
         RolloutDto: {
             variations: components["schemas"]["WeightedVariationDto"][];
@@ -1936,10 +3078,32 @@ export interface components {
             variation?: null | number;
             rollout?: null | components["schemas"]["RolloutDto"];
         };
+        StaffCompanyResponse: {
+            key: string;
+            name: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: int32 */
+            memberCount: number;
+        };
         TargetDto: {
             /** Format: int32 */
             variation: number;
             keys: string[];
+        };
+        TeamMemberResponse: {
+            /** Format: uuid */
+            personId: string;
+            email: string;
+            displayName: string;
+        };
+        TeamResponse: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            isOwners: boolean;
+            members: components["schemas"]["TeamMemberResponse"][];
+            grants: components["schemas"]["GrantResponse"][];
         };
         UpdateFlagConfigRequest: {
             configuration: components["schemas"]["FlagConfigurationDto"];

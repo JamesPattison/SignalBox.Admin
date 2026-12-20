@@ -15,12 +15,12 @@ import './FlagEditorPage.css';
  * The first snapshot waits for a fetch made after the page mounted, because a cached copy can be stale.
  */
 export function FlagEditorPage(): ReactNode {
-  const { project, env } = useEnvironmentParams();
+  const { company, product, env } = useEnvironmentParams();
   const { flagKey = '' } = useParams();
-  const flag = useFlag(project, env, flagKey);
+  const flag = useFlag(product, env, flagKey);
   const [generation, setGeneration] = useState(0);
   const [justSaved, setJustSaved] = useState(false);
-  const back = <Link to={`/${project}/${env}/flags`} className="back-link">Back to flags</Link>;
+  const back = <Link to={`/c/${company}/p/${product}/e/${env}/flags`} className="back-link">Back to flags</Link>;
   if (flag.data === undefined || !flag.isFetchedAfterMount) {
     return (
       <section>
@@ -41,8 +41,8 @@ export function FlagEditorPage(): ReactNode {
         onSaved={() => { setJustSaved(true); setGeneration((value) => value + 1); }}
         onReload={async () => { await flag.refetch(); setJustSaved(false); setGeneration((value) => value + 1); }}
       />
-      <ScheduleCard project={project} env={env} flag={flag.data} />
-      <UsageCard project={project} env={env} flag={flag.data} />
+      <ScheduleCard product={product} env={env} flag={flag.data} />
+      <UsageCard product={product} env={env} flag={flag.data} />
     </section>
   );
 }

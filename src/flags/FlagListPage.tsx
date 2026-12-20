@@ -14,14 +14,14 @@ import './FlagListPage.css';
 
 /** The environment's flags: search, paging, and an On switch per flag (demo step 2). */
 export function FlagListPage(): ReactNode {
-  const { project, env } = useEnvironmentParams();
+  const { company, product, env } = useEnvironmentParams();
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(1);
   const search = useDebouncedValue(searchText.trim(), 300);
-  const list = useFlagList(project, env, search, page);
-  const toggle = useToggleFlag(project, env);
-  const usage = useEnvironmentUsage(project, env);
-  const schedule = useEnvironmentSchedule(project, env);
+  const list = useFlagList(product, env, search, page);
+  const toggle = useToggleFlag(product, env);
+  const usage = useEnvironmentUsage(product, env);
+  const schedule = useEnvironmentSchedule(product, env);
   const nextChanges = useMemo(() => {
     const next = new Map<string, string>();
     schedule.data?.changes.forEach((change) => { if (!next.has(change.flagKey)) { next.set(change.flagKey, change.runAt); } });
@@ -50,7 +50,7 @@ export function FlagListPage(): ReactNode {
           <>
             <FlagTable
               flags={list.data.items}
-              basePath={`/${project}/${env}/flags`}
+              basePath={`/c/${company}/p/${product}/e/${env}/flags`}
               savingKey={toggle.isPending ? toggle.variables.flagKey : null}
               onToggle={(flagKey, on) => { toggle.mutate({ flagKey, on }); }}
               usage={usageByKey}
@@ -60,7 +60,7 @@ export function FlagListPage(): ReactNode {
             <Pager page={page} pageSize={FlagPageSize} totalCount={list.data.totalCount} onPage={setPage} />
           </>
         )}
-      {creating && <CreateFlagDialog project={project} env={env} onClose={() => { setCreating(false); }} />}
+      {creating && <CreateFlagDialog product={product} env={env} onClose={() => { setCreating(false); }} />}
     </section>
   );
 }

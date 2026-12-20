@@ -22,7 +22,7 @@ const Intervals: readonly { label: string; ms: number }[] = [
 const PresetSteps = '10, 25, 50, 100';
 
 interface RolloutPlanDialogProps {
-  project: string;
+  product: string;
   env: string;
   flag: components['schemas']['FlagResponse'];
   onClose: () => void;
@@ -32,8 +32,8 @@ interface RolloutPlanDialogProps {
  * Plans a progressive rollout: which variation replaces which, the percentages, the start and the interval, with a
  * preview of every step in local time. Raising a step never takes the variation away from a user who had it.
  */
-export function RolloutPlanDialog({ project, env, flag, onClose }: RolloutPlanDialogProps): ReactNode {
-  const create = useCreateRolloutPlan(project, env, flag.key);
+export function RolloutPlanDialog({ product, env, flag, onClose }: RolloutPlanDialogProps): ReactNode {
+  const create = useCreateRolloutPlan(product, env, flag.key);
   const initialBaseline = flag.configuration.fallthrough.variation ?? flag.configuration.offVariation;
   const [baseline, setBaseline] = useState(initialBaseline);
   const [variation, setVariation] = useState(initialBaseline === 0 ? 1 : 0);

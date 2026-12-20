@@ -8,12 +8,12 @@ import { DefinitionEditor } from './DefinitionEditor';
 
 /** A flag's definition, shared by every environment: loads the flag fresh, then edits a snapshot of it. */
 export function DefinitionPage(): ReactNode {
-  const { project, env } = useEnvironmentParams();
+  const { company, product, env } = useEnvironmentParams();
   const { flagKey = '' } = useParams();
-  const flag = useFlag(project, env, flagKey);
+  const flag = useFlag(product, env, flagKey);
   const navigate = useNavigate();
   const [generation, setGeneration] = useState(0);
-  const flagPath = `/${project}/${env}/flags/${flagKey}`;
+  const flagPath = `/c/${company}/p/${product}/e/${env}/flags/${flagKey}`;
   return (
     <section>
       <Link to={flagPath} className="back-link">Back to the flag</Link>

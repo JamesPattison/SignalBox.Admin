@@ -23,7 +23,7 @@ function recordCreates(): Schemas['CreateClientKeyRequest'][] {
 }
 
 async function openCreate(): Promise<{ app: ReturnType<typeof renderApp>; dialog: HTMLElement }> {
-  const app = renderApp('/demo/dev/client-keys');
+  const app = renderApp('/c/demo/p/demo/e/dev/client-keys');
   await app.user.click(await screen.findByRole('button', { name: 'New key' }));
   return { app, dialog: screen.getByRole('dialog', { name: 'New key' }) };
 }
@@ -40,7 +40,7 @@ describe('ClientKeys', () => {
 
   it('ClientKeyListPage_withSeed_shouldShowNamePrefixOriginsAndStatus', async () => {
     // Act
-    renderApp('/demo/dev/client-keys');
+    renderApp('/c/demo/p/demo/e/dev/client-keys');
 
     // Assert
     const table = await screen.findByRole('table', { name: 'Keys' });
@@ -125,7 +125,7 @@ describe('ClientKeys', () => {
     );
     const confirm = vi.fn(() => true);
     vi.stubGlobal('confirm', confirm);
-    const app = renderApp('/demo/dev/client-keys');
+    const app = renderApp('/c/demo/p/demo/e/dev/client-keys');
 
     // Act
     await app.user.click(await screen.findByRole('button', { name: 'Revoke Development browser key' }));
@@ -142,7 +142,7 @@ describe('ClientKeys', () => {
     const revoked: string[] = [];
     server.use(http.post(`${DemoDev}/client-keys/:id/revoke`, ({ params }) => { revoked.push(String(params['id'])); return HttpResponse.json({}); }));
     vi.stubGlobal('confirm', vi.fn(() => false));
-    const app = renderApp('/demo/dev/client-keys');
+    const app = renderApp('/c/demo/p/demo/e/dev/client-keys');
 
     // Act
     await app.user.click(await screen.findByRole('button', { name: 'Revoke Development browser key' }));
@@ -155,7 +155,7 @@ describe('ClientKeys', () => {
 
   it('ClientKeyListPage_withServerKey_shouldShowServerKindAndNoOrigins', async () => {
     // Act
-    renderApp('/demo/dev/client-keys');
+    renderApp('/c/demo/p/demo/e/dev/client-keys');
 
     // Assert
     const table = await screen.findByRole('table', { name: 'Keys' });

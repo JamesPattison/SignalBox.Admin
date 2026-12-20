@@ -21,12 +21,12 @@ interface DefinitionEditorProps {
 
 /** Name, description and variation values and names; the kind and the number of variations are fixed. */
 export function DefinitionEditor({ flag, onSaved, onCancel, onReload }: DefinitionEditorProps): ReactNode {
-  const { project, env } = useEnvironmentParams();
+  const { product, env } = useEnvironmentParams();
   const [loaded] = useState(flag);
   const kind = toFlagKind(loaded.kind);
   const [initial] = useState(() => ({ name: loaded.name, description: loaded.description ?? '', rows: toRows(kind, loaded.variations) }));
   const [draft, setDraft] = useState(initial);
-  const update = useUpdateFlag(project, env, loaded.key);
+  const update = useUpdateFlag(product, env, loaded.key);
   const variations = toVariations(kind, draft.rows);
   const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
   const errors = fieldErrors(problemErrors(update.error), '');
@@ -43,7 +43,7 @@ export function DefinitionEditor({ flag, onSaved, onCancel, onReload }: Definiti
   return (
     <div className="definition-editor">
       <h1>{`Edit ${loaded.name}`}</h1>
-      <p className="page-status">The definition is shared by every environment of the project.</p>
+      <p className="page-status">The definition is shared by every environment of the product.</p>
       <SaveErrors error={update.error} unclaimed={errors.unclaimed(['name', 'description', ...variationPaths(draft.rows.length)])} onReload={reload} />
       <dl className="definition-facts"><dt>Key</dt><dd><code>{loaded.key}</code></dd><dt>Kind</dt><dd>{kind}</dd></dl>
       <TextField label="Name" value={draft.name} onChange={(name) => { setDraft({ ...draft, name }); }} messages={errors.at('name')} />

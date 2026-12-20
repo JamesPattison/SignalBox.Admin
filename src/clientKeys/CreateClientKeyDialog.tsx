@@ -15,12 +15,12 @@ import { useCreateClientKey } from './useCreateClientKey';
  * A form for a new key, then its one-time reveal. A browser key needs origins, checked before the API is called; a
  * server key has none and comes with a warning to keep it out of browsers.
  */
-export function CreateClientKeyDialog({ project, env, onClose }: { project: string; env: string; onClose: () => void }): ReactNode {
+export function CreateClientKeyDialog({ product, env, onClose }: { product: string; env: string; onClose: () => void }): ReactNode {
   const [name, setName] = useState('');
   const [kind, setKind] = useState<KeyKind>('client');
   const [originsText, setOriginsText] = useState('');
   const [revealed, setRevealed] = useState<string | null>(null);
-  const creator = useCreateClientKey(project, env);
+  const creator = useCreateClientKey(product, env);
   const parsed = kind === 'server' ? { origins: [] } : parseOrigins(originsText);
   const errors = fieldErrors(problemErrors(creator.error), '');
   const originMessages = [...('error' in parsed && originsText.trim() !== '' ? [parsed.error] : []), ...errors.at('allowedOrigins')];

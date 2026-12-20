@@ -1,0 +1,8 @@
+{
+  "person": { "id": "6f1d2c3b-0000-4000-8000-000000000002", "email": "ben@example.com", "displayName": "Ben Builder", "isStaff": false },
+  "signedInEmail": "ben@example.com",
+  "companies": [
+    { "key": "demo", "name": "Demo Ltd", "isMember": true },
+    { "key": "other", "name": "Other Co", "isMember": true }
+  ]
+}

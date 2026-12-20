@@ -10,9 +10,9 @@ import { AuditPageSize, useAuditLog } from './useAuditLog';
 
 /** Who changed what in the environment, newest first, with each change's before and after. */
 export function AuditLogPage(): ReactNode {
-  const { project, env } = useEnvironmentParams();
+  const { product, env } = useEnvironmentParams();
   const [page, setPage] = useState(1);
-  const log = useAuditLog(project, env, page);
+  const log = useAuditLog(product, env, page);
   return (
     <section>
       <div className="page-heading"><h1>Audit log</h1></div>

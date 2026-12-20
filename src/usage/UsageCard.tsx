@@ -9,16 +9,16 @@ import { usageSentence } from './usageSentence';
 import { useFlagUsage } from './useFlagUsage';
 
 interface UsageCardProps {
-  project: string;
+  product: string;
   env: string;
   /** The flag, for its key and variation names. */
   flag: components['schemas']['FlagResponse'];
 }
 
 /** The flag page's Usage card: last read, 7 days of reads per variation, and what the status means. */
-export function UsageCard({ project, env, flag }: UsageCardProps): ReactNode {
+export function UsageCard({ product, env, flag }: UsageCardProps): ReactNode {
   const headingId = useId();
-  const usage = useFlagUsage(project, env, flag.key);
+  const usage = useFlagUsage(product, env, flag.key);
   return (
     <section className="editor-section usage-card" aria-labelledby={headingId}>
       <h2 id={headingId}>Usage</h2>

@@ -9,7 +9,7 @@ export type WriteHeaders = Record<string, string>;
 export interface WriteTarget {
   /** The environment's key, sent as the confirmation. */
   key: string;
-  /** Its name and whether it asks for confirmation, once the projects have loaded. */
+  /** Its name and whether it asks for confirmation, once the products have loaded. */
   environment: { name: string; requiresConfirmation: boolean } | undefined;
 }
 
@@ -23,7 +23,7 @@ async function confirmThenSend<T>(ask: AskConfirmation, name: string, key: strin
 
 /**
  * Sends a write. A protected environment asks first, then sends with `X-Confirm-Environment`. Any other sends
- * directly; if the API still answers 428 (the projects list was stale), it asks then and sends once more.
+ * directly; if the API still answers 428 (the products list was stale), it asks then and sends once more.
  */
 export async function runConfirmed<T>(ask: AskConfirmation, target: WriteTarget, send: (headers: WriteHeaders) => Promise<T>): Promise<T> {
   if (target.environment?.requiresConfirmation === true) {

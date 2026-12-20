@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { NavLink, Outlet, useParams } from 'react-router';
 import { ConfirmationProvider } from '../confirmation/ConfirmationProvider';
 import { EnvironmentPicker } from './EnvironmentPicker';
+import { environmentPath } from './environmentPath';
 import { ProtectedEnvironmentStrip } from './ProtectedEnvironmentStrip';
 import './Shell.css';
 
@@ -13,21 +14,19 @@ const Sections = [
   { path: 'audit', label: 'Audit log' },
 ] as const;
 
-/** The header, pickers and navigation around every environment page. */
+/** The product and environment pickers and navigation around every environment page. */
 export function Shell(): ReactNode {
-  const { project = '', env = '' } = useParams();
+  const { company = '', product = '', env = '' } = useParams();
   return (
     <ConfirmationProvider>
       <div className="shell">
-        <header className="shell-header">
-          <span className="shell-brand">Signalbox</span>
-          <span className="shell-badge" title="The API signs every admin call in as dev@signalbox.local">Development sign-in</span>
+        <div className="shell-subheader">
           <EnvironmentPicker />
-        </header>
+        </div>
         <ProtectedEnvironmentStrip />
         <nav className="shell-nav" aria-label="Sections">
           {Sections.map((section) => (
-            <NavLink key={section.path} to={`/${project}/${env}/${section.path}`}>{section.label}</NavLink>
+            <NavLink key={section.path} to={environmentPath(company, product, env, section.path)}>{section.label}</NavLink>
           ))}
         </nav>
         <main className="shell-main">

@@ -45,7 +45,7 @@ describe('Production confirmation', () => {
 
   it('ProtectedEnvironmentStrip_inProduction_shouldShow', async () => {
     // Act
-    renderApp('/demo/prod/flags');
+    renderApp('/c/demo/p/demo/e/prod/flags');
 
     // Assert
     expect(await screen.findByText('Production: changes need confirmation')).toBeInTheDocument();
@@ -53,7 +53,7 @@ describe('Production confirmation', () => {
 
   it('ProtectedEnvironmentStrip_inDevelopment_shouldNotShow', async () => {
     // Act
-    renderApp('/demo/dev/flags');
+    renderApp('/c/demo/p/demo/e/dev/flags');
     await screen.findByRole('table', { name: 'Flags' });
 
     // Assert
@@ -63,7 +63,7 @@ describe('Production confirmation', () => {
   it('ConfirmEnvironmentDialog_shouldEnableSaveOnlyWhenNameTyped', async () => {
     // Arrange
     recordWrites(DemoProd, true);
-    const app = renderApp('/demo/prod/flags');
+    const app = renderApp('/c/demo/p/demo/e/prod/flags');
     const dialog = await openConfirmation(app);
     const field = within(dialog).getByRole('textbox', { name: 'Environment name' });
     const save = within(dialog).getByRole('button', { name: 'Save to Production' });
@@ -83,7 +83,7 @@ describe('Production confirmation', () => {
   it('FlagListPage_switchInProduction_shouldAskThenSendConfirmHeader', async () => {
     // Arrange
     const writes = recordWrites(DemoProd, true);
-    const app = renderApp('/demo/prod/flags');
+    const app = renderApp('/c/demo/p/demo/e/prod/flags');
     const dialog = await openConfirmation(app);
 
     // Act
@@ -93,7 +93,7 @@ describe('Production confirmation', () => {
 
     // Assert
     expect(beforeConfirm).toBe(0);
-    await waitFor(() => { expect(writes).toEqual([{ method: 'PUT', path: '/admin/v1/projects/demo/environments/prod/flags/new-checkout/configuration', confirm: 'prod' }]); });
+    await waitFor(() => { expect(writes).toEqual([{ method: 'PUT', path: '/admin/v1/companies/demo/products/demo/environments/prod/flags/new-checkout/configuration', confirm: 'prod' }]); });
     await waitFor(() => { expect(screen.queryByRole('dialog')).toBeNull(); });
     expect(screen.queryByRole('alert')).toBeNull();
   });
@@ -101,7 +101,7 @@ describe('Production confirmation', () => {
   it('ConfirmEnvironmentDialog_onCancel_shouldNotSave', async () => {
     // Arrange
     const writes = recordWrites(DemoProd, true);
-    const app = renderApp('/demo/prod/flags');
+    const app = renderApp('/c/demo/p/demo/e/prod/flags');
     const dialog = await openConfirmation(app);
 
     // Act
@@ -117,7 +117,7 @@ describe('Production confirmation', () => {
   it('FlagListPage_switchInDevelopment_shouldSaveWithoutAsking', async () => {
     // Arrange
     const writes = recordWrites(DemoDev, false);
-    const app = renderApp('/demo/dev/flags');
+    const app = renderApp('/c/demo/p/demo/e/dev/flags');
 
     // Act
     await app.user.click(await screen.findByRole('switch', { name: 'new-checkout is on' }));
@@ -131,7 +131,7 @@ describe('Production confirmation', () => {
   it('FlagEditorPage_escapeOnConfirmation_shouldKeepEditsUnsaved', async () => {
     // Arrange
     const writes = recordWrites(DemoProd, true);
-    const app = renderApp('/demo/prod/flags/new-checkout');
+    const app = renderApp('/c/demo/p/demo/e/prod/flags/new-checkout');
     await screen.findByRole('heading', { level: 1 });
     await app.user.click(screen.getByRole('switch', { name: 'new-checkout is on' }));
     await app.user.click(screen.getByRole('button', { name: 'Save' }));
@@ -148,12 +148,12 @@ describe('Production confirmation', () => {
   });
 
   it('FlagConfigPage_on428_shouldOpenConfirmation', async () => {
-    // Arrange: the projects list is stale and doesn't know Production is protected, so the API's 428 is the first sign.
-    const projects = clone(Fixtures.projects);
-    projects.items = projects.items.map((project) => ({ ...project, environments: project.environments.map((environment) => ({ ...environment, requiresConfirmation: false })) }));
-    server.use(http.get(`${TestApiUrl}/admin/v1/projects`, () => HttpResponse.json(projects)));
+    // Arrange: the products list is stale and doesn't know Production is protected, so the API's 428 is the first sign.
+    const products = clone(Fixtures.products);
+    products.items = products.items.map((product) => ({ ...product, environments: product.environments.map((environment) => ({ ...environment, requiresConfirmation: false })) }));
+    server.use(http.get(`${TestApiUrl}/admin/v1/companies/demo/products`, () => HttpResponse.json(products)));
     const writes = recordWrites(DemoProd, true);
-    const app = renderApp('/demo/prod/flags/new-checkout');
+    const app = renderApp('/c/demo/p/demo/e/prod/flags/new-checkout');
     await screen.findByRole('heading', { level: 1 });
     await app.user.click(screen.getByRole('switch', { name: 'new-checkout is on' }));
     await app.user.click(screen.getByRole('button', { name: 'Save' }));
@@ -171,7 +171,7 @@ describe('Production confirmation', () => {
   it('SegmentEditorPage_saveInProduction_shouldSendConfirmHeader', async () => {
     // Arrange
     const writes = recordWrites(DemoProd, true);
-    const app = renderApp('/demo/prod/segments/beta-testers');
+    const app = renderApp('/c/demo/p/demo/e/prod/segments/beta-testers');
     await screen.findByRole('heading', { level: 1, name: /Beta testers/ });
     await app.user.type(screen.getByRole('textbox', { name: 'Included context keys' }), 'user-ada{Enter}');
     await app.user.click(screen.getByRole('button', { name: 'Save' }));
@@ -182,14 +182,14 @@ describe('Production confirmation', () => {
     await app.user.click(within(dialog).getByRole('button', { name: 'Save to Production' }));
 
     // Assert
-    await waitFor(() => { expect(writes).toEqual([{ method: 'PUT', path: '/admin/v1/projects/demo/environments/prod/segments/beta-testers', confirm: 'prod' }]); });
+    await waitFor(() => { expect(writes).toEqual([{ method: 'PUT', path: '/admin/v1/companies/demo/products/demo/environments/prod/segments/beta-testers', confirm: 'prod' }]); });
   });
 
   it('RevokeClientKeyButton_inProduction_shouldSendConfirmHeader', async () => {
     // Arrange
     vi.stubGlobal('confirm', vi.fn(() => true));
     const writes = recordWrites(DemoProd, true);
-    const app = renderApp('/demo/prod/client-keys');
+    const app = renderApp('/c/demo/p/demo/e/prod/client-keys');
     await app.user.click(await screen.findByRole('button', { name: 'Revoke Development browser key' }));
 
     // Act
@@ -198,6 +198,6 @@ describe('Production confirmation', () => {
     await app.user.click(within(dialog).getByRole('button', { name: 'Save to Production' }));
 
     // Assert
-    await waitFor(() => { expect(writes).toEqual([{ method: 'POST', path: '/admin/v1/projects/demo/environments/prod/client-keys/1/revoke', confirm: 'prod' }]); });
+    await waitFor(() => { expect(writes).toEqual([{ method: 'POST', path: '/admin/v1/companies/demo/products/demo/environments/prod/client-keys/1/revoke', confirm: 'prod' }]); });
   });
 });

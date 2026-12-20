@@ -9,14 +9,14 @@ import { useSegment } from './useSegment';
 
 /** A segment's page: loads it fresh, then edits a snapshot that remounts only after a save or "Reload latest". */
 export function SegmentEditorPage(): ReactNode {
-  const { project, env } = useEnvironmentParams();
+  const { company, product, env } = useEnvironmentParams();
   const { segmentKey = '' } = useParams();
-  const segment = useSegment(project, env, segmentKey);
+  const segment = useSegment(product, env, segmentKey);
   const [generation, setGeneration] = useState(0);
   const [justSaved, setJustSaved] = useState(false);
   return (
     <section>
-      <Link to={`/${project}/${env}/segments`} className="back-link">Back to segments</Link>
+      <Link to={`/c/${company}/p/${product}/e/${env}/segments`} className="back-link">Back to segments</Link>
       {segment.data === undefined || !segment.isFetchedAfterMount
         ? <><ApiErrorBanner error={segment.error} />{(segment.isPending || segment.isFetching) && <p className="page-status">Loading segment…</p>}</>
         : (

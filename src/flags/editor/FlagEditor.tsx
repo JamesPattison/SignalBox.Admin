@@ -28,11 +28,11 @@ interface FlagEditorProps {
 
 /** The flag's configuration in the environment as a draft, saved with the version it was loaded at. */
 export function FlagEditor({ flag, justSaved, onSaved, onReload }: FlagEditorProps): ReactNode {
-  const { project, env } = useEnvironmentParams();
+  const { company, product, env } = useEnvironmentParams();
   const [loaded] = useState(flag);
   const [initial] = useState(() => toDraft(loaded));
   const [draft, setDraft] = useState(initial);
-  const save = useSaveFlagConfig(project, env, loaded.key);
+  const save = useSaveFlagConfig(product, env, loaded.key);
   const configuration = toConfiguration(draft, loaded.configuration);
   const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
   const errors = fieldErrors(problemErrors(save.error), 'configuration');
@@ -51,7 +51,7 @@ export function FlagEditor({ flag, justSaved, onSaved, onReload }: FlagEditorPro
     <div className="flag-editor">
       <div className="flag-heading">
         <h1>{loaded.name} <code className="flag-key">{loaded.key}</code></h1>
-        <Link to={`/${project}/${env}/flags/${loaded.key}/definition`}>Edit definition</Link>
+        <Link to={`/c/${company}/p/${product}/e/${env}/flags/${loaded.key}/definition`}>Edit definition</Link>
       </div>
       {(loaded.description ?? '') !== '' && <p className="page-status">{loaded.description}</p>}
       <SaveErrors error={save.error} unclaimed={errors.unclaimed(claimedPaths(draft))} onReload={reload} />

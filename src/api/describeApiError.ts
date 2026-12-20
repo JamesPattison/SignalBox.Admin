@@ -3,7 +3,7 @@ import type { ApiError } from './ApiError';
 /** The message shown for an API error. */
 export function describeApiError(error: ApiError, apiUrl: string): string {
   if (error.kind === 'network') {
-    return `Can't reach the Signalbox API at ${apiUrl}. Is it running?`;
+    return apiUrl === '' ? "Can't reach the Signalbox API. Is it running?" : `Can't reach the Signalbox API at ${apiUrl}. Is it running?`;
   }
 
   switch (error.status) {

@@ -12,9 +12,9 @@ import { useRevokeClientKey } from './useRevokeClientKey';
 
 /** The environment's keys, browser and server: who they're for, where they work, and whether they're revoked. */
 export function ClientKeyListPage(): ReactNode {
-  const { project, env } = useEnvironmentParams();
-  const keys = useClientKeys(project, env);
-  const revoke = useRevokeClientKey(project, env);
+  const { product, env } = useEnvironmentParams();
+  const keys = useClientKeys(product, env);
+  const revoke = useRevokeClientKey(product, env);
   const [creating, setCreating] = useState(false);
   return (
     <section>
@@ -44,7 +44,7 @@ export function ClientKeyListPage(): ReactNode {
           </table>
         )}
       {keys.data?.items.length === 0 && <p className="page-status">No keys yet.</p>}
-      {creating && <CreateClientKeyDialog project={project} env={env} onClose={() => { setCreating(false); }} />}
+      {creating && <CreateClientKeyDialog product={product} env={env} onClose={() => { setCreating(false); }} />}
     </section>
   );
 }

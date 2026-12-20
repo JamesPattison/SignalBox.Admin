@@ -5,8 +5,8 @@ import { useEnvironmentParams } from '../useEnvironmentParams';
 
 /** The segments a "is in segment" clause names: chips, and a select of the environment's other segments to add. */
 export function SegmentValues({ values, onChange }: { values: string[]; onChange: (values: string[]) => void }): ReactNode {
-  const { project, env } = useEnvironmentParams();
-  const segments = useSegmentList(project, env);
+  const { product, env } = useEnvironmentParams();
+  const segments = useSegmentList(product, env);
   const choices = (segments.data?.items ?? []).filter((segment) => !values.includes(segment.key));
   return (
     <div className="chip-input">

@@ -8,7 +8,9 @@ import flagList from './fixtures/flag-list.json';
 import flagUsageBannerText from './fixtures/flag-usage-banner-text.json';
 import flagUsageNewCheckout from './fixtures/flag-usage-new-checkout.json';
 import newCheckout from './fixtures/flag-new-checkout.json';
-import projects from './fixtures/projects.json';
+import me from './fixtures/me.json';
+import meStaff from './fixtures/me-staff.json';
+import products from './fixtures/products.json';
 import scheduleEmpty from './fixtures/schedule-empty.json';
 import betaTesters from './fixtures/segment-beta-testers.json';
 import segments from './fixtures/segments.json';
@@ -17,8 +19,12 @@ type Schemas = components['schemas'];
 
 /** Responses captured from the local API's Demo seed, typed by the generated schema. Clone before changing. */
 export const Fixtures = {
-  /** `GET /admin/v1/projects`. */
-  projects: projects,
+  /** `GET /auth/me` for Ben, a member of Demo Ltd and Other Co. */
+  me: me as Schemas['MeResponse'],
+  /** `GET /auth/me` for Sam, Pattisoft staff, a member of no company. */
+  meStaff: meStaff as Schemas['MeResponse'],
+  /** `GET /admin/v1/companies/demo/products`. */
+  products: products,
   /** `GET …/dev/flags`. */
   flagList: flagList,
   /** `GET …/dev/flags/new-checkout`: Boolean, on, 25/75 rollout. */

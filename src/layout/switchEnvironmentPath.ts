@@ -1,5 +1,7 @@
-/** The same page in another environment: `/demo/dev/flags/x` with `prod` becomes `/demo/prod/flags`. */
-export function switchEnvironmentPath(pathname: string, project: string, environment: string): string {
-  const section = pathname.split('/')[3] ?? 'flags';
-  return `/${project}/${environment}/${section === '' ? 'flags' : section}`;
+import { environmentPath } from './environmentPath';
+
+/** The same section in another product or environment: `/c/demo/p/web/e/dev/flags/x` with `prod` becomes `/c/demo/p/web/e/prod/flags`. */
+export function switchEnvironmentPath(pathname: string, company: string, product: string, environment: string): string {
+  const section = pathname.split('/')[7] ?? 'flags';
+  return environmentPath(company, product, environment, section === '' ? 'flags' : section);
 }

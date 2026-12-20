@@ -7,7 +7,7 @@ import { server } from '../msw/server';
 import { renderApp } from '../renderApp';
 
 async function openAudit(): Promise<{ app: ReturnType<typeof renderApp>; rows: HTMLElement[] }> {
-  const app = renderApp('/demo/dev/audit');
+  const app = renderApp('/c/demo/p/demo/e/dev/audit');
   const table = await screen.findByRole('table', { name: 'Audit log' });
   const rows = within(table).getAllByRole('row').filter((row) => within(row).queryAllByRole('cell').length > 0);
   return { app, rows };
@@ -70,7 +70,7 @@ describe('AuditLogPage', () => {
     server.use(http.get(`${DemoDev}/audit`, () => HttpResponse.json({ items: [], totalCount: 0, page: 1, pageSize: 25 })));
 
     // Act
-    renderApp('/demo/dev/audit');
+    renderApp('/c/demo/p/demo/e/dev/audit');
 
     // Assert
     expect(await screen.findByText('No changes recorded in this environment yet.')).toBeInTheDocument();

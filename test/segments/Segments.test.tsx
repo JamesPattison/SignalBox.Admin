@@ -20,7 +20,7 @@ function recordSegmentSaves(respond?: () => Response): Schemas['UpdateSegmentReq
 }
 
 async function openSegment(): Promise<ReturnType<typeof renderApp>> {
-  const app = renderApp('/demo/dev/segments/beta-testers');
+  const app = renderApp('/c/demo/p/demo/e/dev/segments/beta-testers');
   await screen.findByRole('heading', { level: 1, name: /Beta testers/ });
   return app;
 }
@@ -30,11 +30,11 @@ describe('Segments', () => {
 
   it('SegmentListPage_withSeed_shouldListBetaTesters', async () => {
     // Act
-    renderApp('/demo/dev/segments');
+    renderApp('/c/demo/p/demo/e/dev/segments');
 
     // Assert
     const table = await screen.findByRole('table', { name: 'Segments' });
-    expect(within(table).getByRole('link', { name: 'beta-testers' })).toHaveAttribute('href', '/demo/dev/segments/beta-testers');
+    expect(within(table).getByRole('link', { name: 'beta-testers' })).toHaveAttribute('href', '/c/demo/p/demo/e/dev/segments/beta-testers');
     expect(within(table).getByText('Beta testers')).toBeInTheDocument();
   });
 
@@ -128,7 +128,7 @@ describe('Segments', () => {
       creates.push(body);
       return HttpResponse.json({ key: body.key, name: body.name, environmentKey: 'dev', definition: body.definition, version: 1 });
     }));
-    const app = renderApp('/demo/dev/segments');
+    const app = renderApp('/c/demo/p/demo/e/dev/segments');
     await app.user.click(await screen.findByRole('button', { name: 'New segment' }));
     const dialog = screen.getByRole('dialog', { name: 'New segment' });
 
@@ -138,7 +138,7 @@ describe('Segments', () => {
     await app.user.click(within(dialog).getByRole('button', { name: 'Create segment' }));
 
     // Assert
-    await waitFor(() => { expect(app.path()).toBe('/demo/dev/segments/staff'); });
+    await waitFor(() => { expect(app.path()).toBe('/c/demo/p/demo/e/dev/segments/staff'); });
     expect(creates).toEqual([{ key: 'staff', name: 'Staff', definition: { included: [], excluded: [], rules: [] } }]);
   });
 

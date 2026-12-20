@@ -5,7 +5,7 @@ import { renderApp } from '../renderApp';
 describe('UsageCard', () => {
   it('UsageCard_onFlagPage_shouldRenderSevenBarsWithVariationNamesInLegend', async () => {
     // Arrange
-    renderApp('/demo/dev/flags/new-checkout');
+    renderApp('/c/demo/p/demo/e/dev/flags/new-checkout');
 
     // Act
     const card = await screen.findByRole('region', { name: 'Usage' });
@@ -22,7 +22,7 @@ describe('UsageCard', () => {
 
   it('UsageCard_oneValueFlag_shouldExplainItCanBeRemoved', async () => {
     // Arrange
-    renderApp('/demo/dev/flags/banner-text');
+    renderApp('/c/demo/p/demo/e/dev/flags/banner-text');
 
     // Act
     const card = await screen.findByRole('region', { name: 'Usage' });
@@ -34,7 +34,7 @@ describe('UsageCard', () => {
 
   it('UsageCard_dayBar_shouldNameTheDayAndCount', async () => {
     // Arrange
-    renderApp('/demo/dev/flags/new-checkout');
+    renderApp('/c/demo/p/demo/e/dev/flags/new-checkout');
 
     // Act
     const chart = await screen.findByRole('list', { name: 'Reads per day' });

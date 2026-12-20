@@ -20,11 +20,11 @@ interface PrerequisiteRowProps {
 
 /** A flag key, suggested from the environment's flags as it is typed, and the variation that flag must serve. */
 export function PrerequisiteRow({ legend, ownKey, value, onChange, onRemove, messages }: PrerequisiteRowProps): ReactNode {
-  const { project, env } = useEnvironmentParams();
+  const { product, env } = useEnvironmentParams();
   const listId = useId();
   const key = useDebouncedValue(value.flagKey.trim(), 300);
-  const suggestions = useFlagList(project, env, key, 1);
-  const flag = useFlag(project, env, key);
+  const suggestions = useFlagList(product, env, key, 1);
+  const flag = useFlag(product, env, key);
   const notFound = key !== '' && flag.isError;
   return (
     <fieldset className="prerequisite">

@@ -24,11 +24,11 @@ interface SegmentEditorProps {
 
 /** A segment's name, included and excluded keys and rules, saved with the version it was loaded at. */
 export function SegmentEditor({ segment, justSaved, onSaved, onReload }: SegmentEditorProps): ReactNode {
-  const { project, env } = useEnvironmentParams();
+  const { product, env } = useEnvironmentParams();
   const [loaded] = useState(segment);
   const [initial] = useState(() => toSegmentDraft(loaded));
   const [draft, setDraft] = useState(initial);
-  const save = useSaveSegment(project, env, loaded.key);
+  const save = useSaveSegment(product, env, loaded.key);
   const definition = toDefinition(draft);
   const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
   const errors = fieldErrors(problemErrors(save.error), '');

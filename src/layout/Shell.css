@@ -9,3 +9,21 @@
 .shell-nav a.active { border-bottom-color: #1d6fb8; color: #13293d; font-weight: 600; }
 .shell-main { padding: 1.5rem; flex: 1; }
 .protected-strip { padding: 0.375rem 1.5rem; background: #b42318; color: #fff; font-weight: 600; font-size: 0.875rem; }
+
+.shell-subheader { display: flex; align-items: center; gap: 1rem; padding: 0.5rem 1.5rem; border-bottom: 1px solid var(--border, #e2e2e2); }
+.shell-person { margin-left: auto; color: var(--muted, #555); }
+.link-button { background: none; border: none; color: inherit; text-decoration: underline; cursor: pointer; padding: 0; font: inherit; }
+.company-switcher { position: relative; }
+.company-switcher > button { font: inherit; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 6px; border: 1px solid rgb(255 255 255 / 0.4); background: transparent; color: inherit; cursor: pointer; }
+.company-switcher-menu { position: absolute; top: calc(100% + 4px); left: 0; z-index: 10; min-width: 16rem; max-height: 22rem; overflow: auto; padding: 0.5rem; border-radius: 8px; background: #fff; color: #111; box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); }
+.company-switcher-menu input { width: 100%; margin-bottom: 0.5rem; padding: 0.35rem 0.5rem; }
+.company-switcher-menu ul { list-style: none; margin: 0; padding: 0; }
+.company-switcher-menu li button { width: 100%; text-align: left; display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0.5rem; border: none; background: none; cursor: pointer; font: inherit; border-radius: 4px; }
+.company-switcher-menu li button:hover, .company-switcher-menu li[aria-selected='true'] button { background: #eef2ff; }
+.staff-mark { margin-left: 0.5rem; font-size: 0.75rem; padding: 0.05rem 0.4rem; border-radius: 999px; background: #fef3c7; color: #92400e; }
+.staff-view-banner { padding: 0.5rem 1.5rem; background: #fef3c7; color: #92400e; border-bottom: 1px solid #fcd34d; }
+.product-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+.product-card { border: 1px solid var(--border, #e2e2e2); border-radius: 8px; padding: 1rem; }
+.product-card h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.product-card ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.no-access, .company-picker { max-width: 40rem; }

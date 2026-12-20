@@ -2,8 +2,11 @@ import { http, HttpResponse } from 'msw';
 import { TestApiUrl } from './apiUrl';
 import { clone, Fixtures } from './fixtures';
 
-/** Projects and environments, with Production answered from the same Demo fixtures. */
-const environmentRoot = `${TestApiUrl}/admin/v1/projects/demo/environments/:env`;
+/** Demo Ltd's Demo product, with Production answered from the same fixtures. */
+const environmentRoot = `${TestApiUrl}/admin/v1/companies/demo/products/demo/environments/:env`;
+
+/** The CSRF token `/auth/me` hands out in the tests. */
+export const TestCsrfToken = 'test-csrf-token';
 
 const flagsByKey: Record<string, unknown> = {
   'new-checkout': Fixtures.newCheckout,
@@ -13,7 +16,8 @@ const flagsByKey: Record<string, unknown> = {
 
 /** The default handlers: the Demo seed, read-only. Tests add write handlers with `server.use`. */
 export const handlers = [
-  http.get(`${TestApiUrl}/admin/v1/projects`, () => HttpResponse.json(clone(Fixtures.projects))),
+  http.get(`${TestApiUrl}/auth/me`, () => HttpResponse.json(clone(Fixtures.me), { headers: { 'X-Signalbox-Csrf': TestCsrfToken } })),
+  http.get(`${TestApiUrl}/admin/v1/companies/:company/products`, () => HttpResponse.json(clone(Fixtures.products))),
   http.get(`${environmentRoot}/flags`, () => HttpResponse.json(clone(Fixtures.flagList))),
   http.get(`${environmentRoot}/usage`, () => HttpResponse.json(clone(Fixtures.environmentUsage))),
   http.get(`${environmentRoot}/schedule`, () => HttpResponse.json(clone(Fixtures.scheduleEmpty))),

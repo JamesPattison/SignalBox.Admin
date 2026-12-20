@@ -9,8 +9,8 @@ import { useSegmentList } from './useSegmentList';
 
 /** The environment's segments, with how many keys and rules each has. */
 export function SegmentListPage(): ReactNode {
-  const { project, env } = useEnvironmentParams();
-  const segments = useSegmentList(project, env);
+  const { company, product, env } = useEnvironmentParams();
+  const segments = useSegmentList(product, env);
   const [creating, setCreating] = useState(false);
   return (
     <section>
@@ -27,7 +27,7 @@ export function SegmentListPage(): ReactNode {
             <tbody>
               {segments.data.items.map((segment) => (
                 <tr key={segment.key}>
-                  <td><Link to={`/${project}/${env}/segments/${segment.key}`}>{segment.key}</Link></td>
+                  <td><Link to={`/c/${company}/p/${product}/e/${env}/segments/${segment.key}`}>{segment.key}</Link></td>
                   <td>{segment.name}</td>
                   <td>{segment.definition.included.length}</td>
                   <td>{segment.definition.excluded.length}</td>
@@ -38,7 +38,7 @@ export function SegmentListPage(): ReactNode {
           </table>
         )}
       {segments.data?.items.length === 0 && <p className="page-status">No segments yet.</p>}
-      {creating && <CreateSegmentDialog project={project} env={env} onClose={() => { setCreating(false); }} />}
+      {creating && <CreateSegmentDialog product={product} env={env} onClose={() => { setCreating(false); }} />}
     </section>
   );
 }
