@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { components } from '../../../src/api/schema';
-import { DemoDev } from '../../msw/apiUrl';
+import { DemoDev, TestApiUrl } from '../../msw/apiUrl';
 import { clone, Fixtures } from '../../msw/fixtures';
 import { server } from '../../msw/server';
 import { renderApp } from '../../renderApp';
@@ -256,5 +256,19 @@ describe('FlagEditorPage', () => {
     // Assert
     const rules = screen.getByRole('region', { name: 'Rules' });
     expect(await within(rules).findByText('Rule ids must be unique.')).toBeInTheDocument();
+  });
+
+  it('FlagEditorPage_forViewer_shouldDisableSaveAndSayWhy', async () => {
+    // Arrange
+    server.use(http.get(`${TestApiUrl}/admin/v1/companies/demo/my-access`, () => HttpResponse.json(Fixtures.myAccessViewer)));
+
+    // Act
+    renderApp('/c/demo/p/demo/e/dev/flags/new-checkout');
+
+    // Assert
+    expect(await screen.findByText('You can view this flag but not change it here.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    expect(screen.getByRole('switch', { name: 'new-checkout is on' })).toBeDisabled();
+    expect(screen.queryByRole('link', { name: 'Edit definition' })).not.toBeInTheDocument();
   });
 });

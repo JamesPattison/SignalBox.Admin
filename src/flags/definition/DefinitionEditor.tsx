@@ -10,6 +10,7 @@ import { useUpdateFlag } from '../useUpdateFlag';
 import { toFlagKind } from '../variations/flagKinds';
 import { toRows, toVariations, variationPaths } from '../variations/variationRows';
 import { VariationsFields } from '../variations/VariationsFields';
+import { useCan } from '../../access/useCan';
 
 /** What the definition editor needs from its page. */
 interface DefinitionEditorProps {
@@ -22,6 +23,7 @@ interface DefinitionEditorProps {
 /** Name, description and variation values and names; the kind and the number of variations are fixed. */
 export function DefinitionEditor({ flag, onSaved, onCancel, onReload }: DefinitionEditorProps): ReactNode {
   const { product, env } = useEnvironmentParams();
+  const canCreate = useCan('flags.create');
   const [loaded] = useState(flag);
   const kind = toFlagKind(loaded.kind);
   const [initial] = useState(() => ({ name: loaded.name, description: loaded.description ?? '', rows: toRows(kind, loaded.variations) }));
@@ -50,7 +52,7 @@ export function DefinitionEditor({ flag, onSaved, onCancel, onReload }: Definiti
       <TextField label="Description" multiline value={draft.description} onChange={(description) => { setDraft({ ...draft, description }); }} messages={errors.at('description')} />
       <VariationsFields kind={kind} rows={draft.rows} onChange={(rows) => { setDraft({ ...draft, rows }); }} fixedCount errors={errors} />
       <div className="save-bar">
-        <button type="button" className="primary" disabled={!dirty || variations === null || draft.name.trim() === '' || update.isPending} onClick={submit}>Save definition</button>
+        <button type="button" className="primary" disabled={!canCreate || !dirty || variations === null || draft.name.trim() === '' || update.isPending} onClick={submit}>Save definition</button>
         <button type="button" onClick={onCancel}>Cancel</button>
       </div>
     </div>

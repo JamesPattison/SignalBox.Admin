@@ -16,6 +16,8 @@ interface FlagTableProps {
   savingKey: string | null;
   /** Called when a switch is used. */
   onToggle: (flagKey: string, on: boolean) => void;
+  /** False when the person may not change flags here: the switches are disabled. */
+  canToggle?: boolean;
   /** Each flag's usage by key, once loaded. */
   usage?: ReadonlyMap<string, components['schemas']['FlagUsageSummaryResponse']>;
   /** Each flag's next scheduled change time (UTC ISO) by key. */
@@ -23,7 +25,7 @@ interface FlagTableProps {
 }
 
 /** The flag list's table: key (a link), name, kind, browser availability, last read (with a usage badge) and the On switch. */
-export function FlagTable({ flags, basePath, savingKey, onToggle, usage, nextChanges }: FlagTableProps): ReactNode {
+export function FlagTable({ flags, basePath, savingKey, onToggle, usage, nextChanges, canToggle = true }: FlagTableProps): ReactNode {
   return (
     <table className="data-table" aria-label="Flags">
       <thead>
@@ -44,7 +46,7 @@ export function FlagTable({ flags, basePath, savingKey, onToggle, usage, nextCha
               <Switch
                 checked={flag.on}
                 label={`${flag.key} is ${flag.on ? 'on' : 'off'}`}
-                disabled={savingKey === flag.key}
+                disabled={!canToggle || savingKey === flag.key}
                 onChange={(on) => { onToggle(flag.key, on); }}
               />
             </td>

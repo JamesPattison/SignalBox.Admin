@@ -11,6 +11,8 @@ export function problemFrom(body: unknown, status: number): ApiError {
     ...(typeof problem['detail'] === 'string' ? { detail: problem['detail'] } : {}),
     ...(isErrorMap(problem['errors']) ? { errors: problem['errors'] } : {}),
     ...(typeof problem['environmentName'] === 'string' ? { environmentName: problem['environmentName'] } : {}),
+    ...(typeof problem['code'] === 'string' ? { code: problem['code'] } : {}),
+    ...(typeof problem['capability'] === 'string' ? { capability: problem['capability'] } : {}),
   };
 }
 

@@ -14,6 +14,7 @@ describe('describeApiError', () => {
     ['400', { kind: 'problem', status: 400, title: 'Bad Request', errors: { key: ['Required.'] } }, 'Some values need fixing.'],
     ['428', { kind: 'problem', status: 428, title: 'Confirm the environment', environmentName: 'Production' }, 'Production needs confirmation. Try again and type its name.'],
     ['500', { kind: 'problem', status: 500, title: 'Internal Server Error' }, 'Something went wrong (500).'],
+    ['missing_capability', { kind: 'problem', status: 403, title: 'Forbidden', code: 'missing_capability', capability: 'flags.write' }, "You don't have permission to change flags here."],
   ])('describeApiError_with%s_shouldReturnExactMessage', (_name, error, message) => {
     // Arrange
     const apiUrl = LocalApi;

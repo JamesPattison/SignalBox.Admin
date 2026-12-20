@@ -1,0 +1,14 @@
+{
+  "company": ["company.manage", "members.manage", "products.create"],
+  "products": [
+    {
+      "key": "demo",
+      "capabilities": ["product.manage", "flags.create"],
+      "environments": [
+        { "key": "dev", "capabilities": ["flags.read", "flags.write", "flags.schedule", "keys.manage", "audit.read"] },
+        { "key": "prod", "capabilities": ["flags.read", "flags.write", "flags.schedule", "keys.manage", "audit.read"] }
+      ]
+    }
+  ],
+  "isStaffView": false
+}

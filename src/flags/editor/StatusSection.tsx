@@ -12,13 +12,15 @@ interface StatusSectionProps {
   draft: FlagDraft;
   onChange: (patch: Partial<FlagDraft>) => void;
   errors: FieldErrors;
+  /** True when the person may not change the flag here. */
+  readOnly?: boolean;
 }
 
 /** On or off, what is served when off, and whether browsers get the flag. */
-export function StatusSection({ flag, draft, onChange, errors }: StatusSectionProps): ReactNode {
+export function StatusSection({ flag, draft, onChange, errors, readOnly = false }: StatusSectionProps): ReactNode {
   return (
     <section className="editor-section editor-status">
-      <Switch checked={draft.on} label={`${flag.key} is ${draft.on ? 'on' : 'off'}`} onChange={(on) => { onChange({ on }); }} />
+      <Switch checked={draft.on} label={`${flag.key} is ${draft.on ? 'on' : 'off'}`} disabled={readOnly} onChange={(on) => { onChange({ on }); }} />
       <OffVariationSelect variations={flag.variations} value={draft.offVariation} onChange={(offVariation) => { onChange({ offVariation }); }} messages={[...errors.at('on'), ...errors.at('offVariation')]} />
       <ClientSideToggle checked={draft.clientSideAvailable} onChange={(clientSideAvailable) => { onChange({ clientSideAvailable }); }} />
     </section>

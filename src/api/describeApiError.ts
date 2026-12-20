@@ -1,9 +1,19 @@
+import { CapabilityDescriptions } from '../access/capabilities';
+import type { Capability } from '../access/capabilities';
 import type { ApiError } from './ApiError';
+
+function describeCapability(capability: string | undefined): string {
+  return capability !== undefined && capability in CapabilityDescriptions ? CapabilityDescriptions[capability as Capability] : 'do that here';
+}
 
 /** The message shown for an API error. */
 export function describeApiError(error: ApiError, apiUrl: string): string {
   if (error.kind === 'network') {
     return apiUrl === '' ? "Can't reach the Signalbox API. Is it running?" : `Can't reach the Signalbox API at ${apiUrl}. Is it running?`;
+  }
+
+  if (error.code === 'missing_capability') {
+    return `You don't have permission to ${describeCapability(error.capability)}.`;
   }
 
   switch (error.status) {

@@ -6,6 +6,7 @@ import { useEnvironmentParams } from '../flags/useEnvironmentParams';
 import '../flags/FlagListPage.css';
 import { CreateSegmentDialog } from './CreateSegmentDialog';
 import { useSegmentList } from './useSegmentList';
+import { Can } from '../access/Can';
 
 /** The environment's segments, with how many keys and rules each has. */
 export function SegmentListPage(): ReactNode {
@@ -16,7 +17,7 @@ export function SegmentListPage(): ReactNode {
     <section>
       <div className="page-heading">
         <h1>Segments</h1>
-        <button type="button" className="primary" onClick={() => { setCreating(true); }}>New segment</button>
+        <Can capability="flags.write"><button type="button" className="primary" onClick={() => { setCreating(true); }}>New segment</button></Can>
       </div>
       <ApiErrorBanner error={segments.error} />
       {segments.data === undefined

@@ -9,6 +9,8 @@ import { ScheduleChangeDialog } from './ScheduleChangeDialog';
 import { useCancelScheduledChange } from './useCancelScheduledChange';
 import { useFlagSchedule } from './useFlagSchedule';
 import './Schedule.css';
+import { Can } from '../access/Can';
+import { useCan } from '../access/useCan';
 
 type Change = components['schemas']['ScheduledChangeResponse'];
 
@@ -30,6 +32,7 @@ function statusLabel(change: Change): string {
 /** The flag page's Schedule card: pending changes with Cancel, recent history, and the two scheduling dialogs. */
 export function ScheduleCard({ product, env, flag }: ScheduleCardProps): ReactNode {
   const headingId = useId();
+  const canSchedule = useCan('flags.schedule');
   const schedule = useFlagSchedule(product, env, flag.key);
   const cancel = useCancelScheduledChange(product, env, flag.key);
   const [dialog, setDialog] = useState<'change' | 'rollout' | null>(null);
@@ -46,8 +49,10 @@ export function ScheduleCard({ product, env, flag }: ScheduleCardProps): ReactNo
     <section className="editor-section schedule-card" aria-labelledby={headingId}>
       <h2 id={headingId}>Schedule</h2>
       <div className="schedule-actions">
-        <button type="button" onClick={() => { setDialog('change'); }}>Schedule a change</button>
-        {flag.variations.length >= 2 && <button type="button" onClick={() => { setDialog('rollout'); }}>Progressive rollout</button>}
+        <Can capability="flags.schedule">
+          <button type="button" onClick={() => { setDialog('change'); }}>Schedule a change</button>
+          {flag.variations.length >= 2 && <button type="button" onClick={() => { setDialog('rollout'); }}>Progressive rollout</button>}
+        </Can>
       </div>
       <ApiErrorBanner error={schedule.error ?? cancel.error} />
       {schedule.data !== undefined && pending.length === 0 && <p className="page-status">Nothing scheduled.</p>}
@@ -58,7 +63,7 @@ export function ScheduleCard({ product, env, flag }: ScheduleCardProps): ReactNo
             return (
               <li key={change.id}>
                 <span><time dateTime={change.runAt}>{formatLocalTime(change.runAt)}</time> · {describe(change)}</span>
-                <button type="button" disabled={cancel.isPending} onClick={() => { cancel.mutate({ id: change.id, laterSteps: inPlan }); }}>
+                <button type="button" disabled={!canSchedule || cancel.isPending} onClick={() => { cancel.mutate({ id: change.id, laterSteps: inPlan }); }}>
                   {inPlan ? 'Cancel this and later steps' : 'Cancel'}
                 </button>
               </li>

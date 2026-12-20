@@ -17,6 +17,7 @@ const flagsByKey: Record<string, unknown> = {
 /** The default handlers: the Demo seed, read-only. Tests add write handlers with `server.use`. */
 export const handlers = [
   http.get(`${TestApiUrl}/auth/me`, () => HttpResponse.json(clone(Fixtures.me), { headers: { 'X-Signalbox-Csrf': TestCsrfToken } })),
+  http.get(`${TestApiUrl}/admin/v1/companies/:company/my-access`, () => HttpResponse.json(clone(Fixtures.myAccess))),
   http.get(`${TestApiUrl}/admin/v1/companies/:company/products`, () => HttpResponse.json(clone(Fixtures.products))),
   http.get(`${environmentRoot}/flags`, () => HttpResponse.json(clone(Fixtures.flagList))),
   http.get(`${environmentRoot}/usage`, () => HttpResponse.json(clone(Fixtures.environmentUsage))),

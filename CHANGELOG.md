@@ -8,6 +8,8 @@ All notable changes to the Signalbox admin UI are recorded here. The format foll
 
 ### Added
 
+- #0014 Screens show only what your capabilities allow (`<Can>`, `useCan`), and a missing capability explains itself (#0014).
+
 - #0013 Sign-in through the API's session, company routes `/c/:company/p/:product/e/:env`, the company switcher and staff view (#0013).
 
 ## [0.3.0] - 2026-12-19

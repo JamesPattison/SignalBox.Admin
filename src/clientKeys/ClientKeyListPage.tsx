@@ -9,9 +9,19 @@ import { CreateClientKeyDialog } from './CreateClientKeyDialog';
 import { RevokeClientKeyButton } from './RevokeClientKeyButton';
 import { useClientKeys } from './useClientKeys';
 import { useRevokeClientKey } from './useRevokeClientKey';
+import { Can } from '../access/Can';
 
 /** The environment's keys, browser and server: who they're for, where they work, and whether they're revoked. */
 export function ClientKeyListPage(): ReactNode {
+  return (
+    <Can capability="keys.manage" fallback={<section><h1>Keys</h1><p className="page-status">You don&apos;t have permission to manage keys here.</p></section>}>
+      <ClientKeys />
+    </Can>
+  );
+}
+
+/** The keys table, create dialog and revoke buttons. */
+function ClientKeys(): ReactNode {
   const { product, env } = useEnvironmentParams();
   const keys = useClientKeys(product, env);
   const revoke = useRevokeClientKey(product, env);

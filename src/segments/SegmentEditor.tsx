@@ -13,6 +13,7 @@ import { segmentClaimedPaths, toDefinition, toSegmentDraft } from './segmentDraf
 import type { SegmentDraft } from './segmentDraft';
 import { SegmentRulesEditor } from './SegmentRulesEditor';
 import { useSaveSegment } from './useSaveSegment';
+import { useCan } from '../access/useCan';
 
 /** What the segment editor needs from its page. */
 interface SegmentEditorProps {
@@ -29,6 +30,7 @@ export function SegmentEditor({ segment, justSaved, onSaved, onReload }: Segment
   const [initial] = useState(() => toSegmentDraft(loaded));
   const [draft, setDraft] = useState(initial);
   const save = useSaveSegment(product, env, loaded.key);
+  const canWrite = useCan('flags.write');
   const definition = toDefinition(draft);
   const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
   const errors = fieldErrors(problemErrors(save.error), '');
@@ -52,7 +54,8 @@ export function SegmentEditor({ segment, justSaved, onSaved, onReload }: Segment
       <KeyListField legend="Included" hint="Always in the segment." keys={draft.included} onChange={(included) => { change({ included }); }} messages={errors.at('definition.included')} />
       <KeyListField legend="Excluded" hint="Never in the segment, even if a rule matches." keys={draft.excluded} onChange={(excluded) => { change({ excluded }); }} messages={errors.at('definition.excluded')} />
       <SegmentRulesEditor rules={draft.rules} onChange={(rules) => { change({ rules }); }} errors={errors} />
-      <SaveBar dirty={dirty} valid={definition !== null && draft.name.trim() !== ''} saving={save.isPending} justSaved={justSaved} onSave={submit} onDiscard={() => { setDraft(initial); save.reset(); }} />
+      <SaveBar dirty={dirty} valid={definition !== null && draft.name.trim() !== ''} saving={save.isPending} justSaved={justSaved} onSave={submit} onDiscard={() => { setDraft(initial); save.reset(); }}
+        {...(canWrite ? {} : { readOnlyMessage: "You can view this segment but not change it here." })} />
     </div>
   );
 }

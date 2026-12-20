@@ -39,6 +39,7 @@ describe('Shell', () => {
 
     // Act
     const nav = await screen.findByRole('navigation', { name: 'Sections' });
+    await screen.findByRole('link', { name: 'Keys' });
 
     // Assert
     expect(screen.getByText('Ben Builder')).toBeInTheDocument();
@@ -72,5 +73,18 @@ describe('Shell', () => {
     // Assert
     expect(links.map((link) => link.textContent)).toEqual(['Other Co', 'Demo Ltd']);
     window.localStorage.clear();
+  });
+
+  it('Shell_withoutKeysManage_shouldHideKeysNav', async () => {
+    // Arrange
+    server.use(http.get(`${TestApiUrl}/admin/v1/companies/demo/my-access`, () => HttpResponse.json(Fixtures.myAccessViewer)));
+    renderApp('/c/demo/p/demo/e/dev/flags');
+
+    // Act
+    const nav = await screen.findByRole('navigation', { name: 'Sections' });
+    await screen.findByRole('link', { name: 'Audit log' });
+
+    // Assert
+    expect(Array.from(nav.querySelectorAll('a')).map((link) => link.textContent)).toEqual(['Flags', 'Segments', 'Audit log']);
   });
 });

@@ -11,6 +11,8 @@ import { useToggleFlag } from './useToggleFlag';
 import { useEnvironmentSchedule } from '../schedule/useEnvironmentSchedule';
 import { useEnvironmentUsage } from '../usage/useEnvironmentUsage';
 import './FlagListPage.css';
+import { Can } from '../access/Can';
+import { useCan } from '../access/useCan';
 
 /** The environment's flags: search, paging, and an On switch per flag (demo step 2). */
 export function FlagListPage(): ReactNode {
@@ -29,6 +31,7 @@ export function FlagListPage(): ReactNode {
   }, [schedule.data]);
   const usageByKey = useMemo(() => new Map(usage.data?.flags.map((flag) => [flag.key, flag]) ?? []), [usage.data]);
   const [creating, setCreating] = useState(false);
+  const canToggle = useCan('flags.write');
 
   return (
     <section>
@@ -41,7 +44,7 @@ export function FlagListPage(): ReactNode {
           value={searchText}
           onChange={(event) => { setSearchText(event.target.value); setPage(1); }}
         />
-        <button type="button" className="primary" onClick={() => { setCreating(true); }}>New flag</button>
+        <Can capability="flags.create"><button type="button" className="primary" onClick={() => { setCreating(true); }}>New flag</button></Can>
       </div>
       <ApiErrorBanner error={toggle.error ?? list.error} />
       {list.data === undefined
@@ -55,6 +58,7 @@ export function FlagListPage(): ReactNode {
               onToggle={(flagKey, on) => { toggle.mutate({ flagKey, on }); }}
               usage={usageByKey}
               nextChanges={nextChanges}
+              canToggle={canToggle}
             />
             {list.data.items.length === 0 && <p className="page-status">No flags match.</p>}
             <Pager page={page} pageSize={FlagPageSize} totalCount={list.data.totalCount} onPage={setPage} />

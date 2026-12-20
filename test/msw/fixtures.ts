@@ -9,6 +9,8 @@ import flagUsageBannerText from './fixtures/flag-usage-banner-text.json';
 import flagUsageNewCheckout from './fixtures/flag-usage-new-checkout.json';
 import newCheckout from './fixtures/flag-new-checkout.json';
 import me from './fixtures/me.json';
+import myAccess from './fixtures/my-access.json';
+import myAccessViewer from './fixtures/my-access-viewer.json';
 import meStaff from './fixtures/me-staff.json';
 import products from './fixtures/products.json';
 import scheduleEmpty from './fixtures/schedule-empty.json';
@@ -23,6 +25,10 @@ export const Fixtures = {
   me: me as Schemas['MeResponse'],
   /** `GET /auth/me` for Sam, Pattisoft staff, a member of no company. */
   meStaff: meStaff as Schemas['MeResponse'],
+  /** `GET …/my-access` with every capability in Demo (an Owner). */
+  myAccess: myAccess as Schemas['MyAccessResponse'],
+  /** `GET …/my-access` for a Viewer: read flags and audit only. */
+  myAccessViewer: myAccessViewer as Schemas['MyAccessResponse'],
   /** `GET /admin/v1/companies/demo/products`. */
   products: products,
   /** `GET …/dev/flags`. */
