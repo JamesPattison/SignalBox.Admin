@@ -27,3 +27,6 @@
 .product-card h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
 .product-card ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .no-access, .company-picker { max-width: 40rem; }
+.company-nav { display: flex; gap: 1rem; }
+.company-nav a { color: inherit; opacity: 0.85; text-decoration: none; }
+.company-nav a.active { opacity: 1; text-decoration: underline; }

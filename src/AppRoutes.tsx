@@ -4,6 +4,8 @@ import { AuditLogPage } from './audit/AuditLogPage';
 import { AuthGate } from './auth/AuthGate';
 import { ClientKeyListPage } from './clientKeys/ClientKeyListPage';
 import { CompanyHome } from './company/CompanyHome';
+import { AcceptInvitationPage } from './invite/AcceptInvitationPage';
+import { PeoplePage } from './people/PeoplePage';
 import { PlaceholderPage } from './components/PlaceholderPage';
 import { DefinitionPage } from './flags/definition/DefinitionPage';
 import { FlagEditorPage } from './flags/editor/FlagEditorPage';
@@ -22,6 +24,7 @@ export function AppRoutes(): ReactNode {
         <Route index element={<RootRedirect />} />
         <Route path="c/:company" element={<CompanyLayout />}>
           <Route index element={<CompanyHome />} />
+          <Route path="people" element={<PeoplePage />} />
           <Route path="p/:product/e/:env" element={<Shell />}>
             <Route index element={<FlagListPage />} />
             <Route path="flags" element={<FlagListPage />} />
@@ -34,6 +37,7 @@ export function AppRoutes(): ReactNode {
           </Route>
         </Route>
       </Route>
+      <Route path="invite/:token" element={<AcceptInvitationPage />} />
       <Route path="*" element={<PlaceholderPage title="Not found" />} />
     </Routes>
   );

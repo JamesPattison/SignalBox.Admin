@@ -9,6 +9,8 @@ import flagUsageBannerText from './fixtures/flag-usage-banner-text.json';
 import flagUsageNewCheckout from './fixtures/flag-usage-new-checkout.json';
 import newCheckout from './fixtures/flag-new-checkout.json';
 import me from './fixtures/me.json';
+import members from './fixtures/members.json';
+import teams from './fixtures/teams.json';
 import myAccess from './fixtures/my-access.json';
 import myAccessViewer from './fixtures/my-access-viewer.json';
 import meStaff from './fixtures/me-staff.json';
@@ -29,6 +31,10 @@ export const Fixtures = {
   myAccess: myAccess as Schemas['MyAccessResponse'],
   /** `GET …/my-access` for a Viewer: read flags and audit only. */
   myAccessViewer: myAccessViewer as Schemas['MyAccessResponse'],
+  /** `GET …/members` in Demo Ltd: Ava (Owners) and Ben (Web team). */
+  members: members as Schemas['MemberResponse'][],
+  /** `GET …/teams` in Demo Ltd: Owners and Web team. */
+  teams: teams as Schemas['TeamResponse'][],
   /** `GET /admin/v1/companies/demo/products`. */
   products: products,
   /** `GET …/dev/flags`. */

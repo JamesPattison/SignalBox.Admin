@@ -1,0 +1,12 @@
+[
+  {
+    "id": "a0000000-0000-4000-8000-000000000001", "name": "Owners", "isOwners": true,
+    "members": [{ "personId": "6f1d2c3b-0000-4000-8000-000000000001", "email": "ava@example.com", "displayName": "Ava Owner" }],
+    "grants": [{ "id": "b0000000-0000-4000-8000-000000000001", "role": "owner", "productKey": null, "environmentKey": null }]
+  },
+  {
+    "id": "a0000000-0000-4000-8000-000000000002", "name": "Web team", "isOwners": false,
+    "members": [{ "personId": "6f1d2c3b-0000-4000-8000-000000000002", "email": "ben@example.com", "displayName": "Ben Builder" }],
+    "grants": [{ "id": "b0000000-0000-4000-8000-000000000002", "role": "editor", "productKey": "demo", "environmentKey": null }]
+  }
+]
