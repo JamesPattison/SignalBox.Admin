@@ -17,7 +17,7 @@ export function AuditRow({ event }: { event: components['schemas']['AuditEventRe
     <>
       <tr>
         <td><time dateTime={event.occurredAt} title={event.occurredAt}>{new Date(event.occurredAt).toLocaleString()}</time></td>
-        <td>{event.actor}</td>
+        <td>{event.actor}{event.actorIsStaff && <span className="staff-mark">Staff</span>}</td>
         <td>{eventLabel(event.event)}</td>
         <td><code>{event.entityKey}</code></td>
         <td>{event.description}</td>

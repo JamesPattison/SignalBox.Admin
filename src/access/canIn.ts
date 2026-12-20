@@ -10,10 +10,13 @@ export interface Place {
   environment?: string;
 }
 
-/** Whether `access` holds `capability` at `place`, reading the list for the capability's level. */
+/**
+ * Whether `access` holds `capability` at `place`. Company-level capabilities, and any capability checked with no
+ * product (a company page, such as the company audit log), read the company list, as the API does.
+ */
 export function canIn(access: MyAccess, capability: Capability, place: Place): boolean {
   const level = CapabilityLevels[capability];
-  if (level === 'company') {
+  if (level === 'company' || place.product === undefined || place.product === '') {
     return access.company.includes(capability);
   }
 

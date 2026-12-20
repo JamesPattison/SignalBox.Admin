@@ -30,3 +30,6 @@
 .company-nav { display: flex; gap: 1rem; }
 .company-nav a { color: inherit; opacity: 0.85; text-decoration: none; }
 .company-nav a.active { opacity: 1; text-decoration: underline; }
+.environment-rows { display: grid; gap: 0.5rem; border: 1px solid var(--border, #e2e2e2); border-radius: 6px; margin: 0.75rem 0; }
+.environment-row { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem; }
+.product-settings { font-size: 0.85rem; }

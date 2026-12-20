@@ -6,7 +6,13 @@ All notable changes to the Signalbox admin UI are recorded here. The format foll
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-20
+
+Sign-in, companies and scoped access (Stage 9). Needs Signalbox API 0.9.1 or later.
+
 ### Added
+
+- #0016 Products and company settings, the company's Activity page with staff badges, and the Staff page with Create company (#0016).
 
 - #0015 People area: members, teams and grants, invitations with a one-time link, accepting at `/invite/:token`, and leaving a company (#0015).
 

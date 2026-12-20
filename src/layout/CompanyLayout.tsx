@@ -21,6 +21,9 @@ export function CompanyLayout(): ReactNode {
         <nav className="company-nav" aria-label="Company">
           <NavLink to={`/c/${company}`} end>Products</NavLink>
           <Can capability="members.manage"><NavLink to={`/c/${company}/people`}>People</NavLink></Can>
+          <Can capability="audit.read"><NavLink to={`/c/${company}/activity`}>Activity</NavLink></Can>
+          <Can capability="company.manage"><NavLink to={`/c/${company}/settings`}>Settings</NavLink></Can>
+          {person?.isStaff === true && <NavLink to="/staff">Staff</NavLink>}
         </nav>
         <span className="shell-person">{person?.displayName}</span>
         <LeaveCompanyButton />

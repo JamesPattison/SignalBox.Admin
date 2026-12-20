@@ -6,6 +6,10 @@ import { ClientKeyListPage } from './clientKeys/ClientKeyListPage';
 import { CompanyHome } from './company/CompanyHome';
 import { AcceptInvitationPage } from './invite/AcceptInvitationPage';
 import { PeoplePage } from './people/PeoplePage';
+import { ActivityPage } from './activity/ActivityPage';
+import { CompanySettingsPage } from './company/CompanySettingsPage';
+import { ProductSettingsPage } from './products/ProductSettingsPage';
+import { StaffCompaniesPage } from './staff/StaffCompaniesPage';
 import { PlaceholderPage } from './components/PlaceholderPage';
 import { DefinitionPage } from './flags/definition/DefinitionPage';
 import { FlagEditorPage } from './flags/editor/FlagEditorPage';
@@ -22,9 +26,13 @@ export function AppRoutes(): ReactNode {
     <Routes>
       <Route element={<AuthGate />}>
         <Route index element={<RootRedirect />} />
+        <Route path="staff" element={<StaffCompaniesPage />} />
         <Route path="c/:company" element={<CompanyLayout />}>
           <Route index element={<CompanyHome />} />
           <Route path="people" element={<PeoplePage />} />
+          <Route path="activity" element={<ActivityPage />} />
+          <Route path="settings" element={<CompanySettingsPage />} />
+          <Route path="p/:product/settings" element={<ProductSettingsPage />} />
           <Route path="p/:product/e/:env" element={<Shell />}>
             <Route index element={<FlagListPage />} />
             <Route path="flags" element={<FlagListPage />} />
